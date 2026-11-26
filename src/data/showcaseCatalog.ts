@@ -1,0 +1,358 @@
+export type ShowcaseCategory =
+  | '피드백/알림'
+  | '내비게이션/화면'
+  | '레이아웃/스타일'
+  | '데이터/커머스/리서치';
+
+export type PreviewTheme =
+  | 'feedback'
+  | 'overlay-vs'
+  | 'empty'
+  | 'navigation'
+  | 'menu-button'
+  | 'search'
+  | 'layout'
+  | 'modern'
+  | 'calendar'
+  | 'chart'
+  | 'commerce'
+  | 'research';
+
+export interface ShowcaseProject {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  category: ShowcaseCategory;
+  liveUrl: string;
+  githubUrl: string;
+  patterns: string[];
+  keywords: string[];
+  previewTheme: PreviewTheme;
+  accentColor: string;
+  vibePrompt: string;
+  isCustom?: boolean;
+}
+
+export const SHOWCASE_CATEGORIES: Array<{ id: '전체' | ShowcaseCategory; label: string }> = [
+  { id: '전체', label: '전체' },
+  { id: '피드백/알림', label: '피드백/알림' },
+  { id: '내비게이션/화면', label: '내비게이션/화면' },
+  { id: '레이아웃/스타일', label: '레이아웃/스타일' },
+  { id: '데이터/커머스/리서치', label: '데이터/커머스/리서치' },
+];
+
+export const SHOWCASE_CATALOG: ShowcaseProject[] = [
+  {
+    id: 'ui-announce-feedback',
+    title: '피드백 & 알림 패턴',
+    subtitle: 'Feedback & Announcement UI',
+    description:
+      '사용자 행동에 즉각 반응하는 토스트, 스낵바, 배너, 모달, 바텀시트 등 9가지 피드백 인터랙션 모음입니다.',
+    category: '피드백/알림',
+    liveUrl: 'https://ui-announce-feedback.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_annouce_feedback',
+    patterns: [
+      '토스트 알림',
+      '스낵바',
+      '상단 배너',
+      '확인 모달',
+      '바텀 시트',
+      '인라인 에러',
+      '툴팁',
+      '코치마크',
+      '배지 & 인디케이터',
+    ],
+    keywords: ['toast', 'snackbar', 'banner', 'modal', 'bottom sheet', 'tooltip', 'coach mark', 'badge', 'alert'],
+    previewTheme: 'feedback',
+    accentColor: '#3182F6',
+    vibePrompt:
+      'React + Tailwind CSS로 Toss 스타일의 피드백 & 알림 UI(토스트 알림, 스낵바, 상단 배너, 확인 모달, 바텀 시트, 인라인 에러, 툴팁, 코치마크, 배지)를 구현해줘. #3182F6 액센트와 부드러운 진입/퇴장 애니메이션, 접근성(aria-live)을 포함해.',
+  },
+  {
+    id: 'ui-popup-and-modal',
+    title: '오버레이 비교 패턴',
+    subtitle: 'Popup vs Modal & Overlay Lab',
+    description:
+      '실무에서 가장 헷갈리는 팝업 vs 모달, 토스트 vs 스낵바, 바텀시트 vs 드로어 등 9쌍의 오버레이를 나란히 비교합니다.',
+    category: '피드백/알림',
+    liveUrl: 'https://ui-popup-and-modal.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_popup_and_modal',
+    patterns: [
+      '팝업 vs 모달',
+      '토스트 vs 스낵바',
+      '툴팁 vs 팝오버',
+      '바텀시트 vs 드로어',
+      '배너 vs 푸시 알림',
+      '배지 vs 닷',
+      '얼럿 vs 토스트',
+      '온보딩 vs 코치마크',
+      '딤 vs 블러',
+    ],
+    keywords: ['popup', 'modal', 'popover', 'drawer', 'push', 'dot', 'onboarding', 'dim', 'blur', 'comparison'],
+    previewTheme: 'overlay-vs',
+    accentColor: '#6366F1',
+    vibePrompt:
+      '모달과 팝업, 토스트와 스낵바, 툴팁과 팝오버, 바텀시트와 드로어의 사용 맥락과 인터랙션 차이를 명확히 구분해 구현해줘. 배경 딤(Dim)과 블러(Blur) 처리 및 ESC/외부 클릭 닫기를 지원하도록 작성해.',
+  },
+  {
+    id: 'ui-empty-screen',
+    title: '빈 화면 상태 패턴',
+    subtitle: 'Empty States Showcase',
+    description:
+      '첫 진입, 검색 결과 없음, 오프라인, 권한 필요 등 9가지 빈 상태(Empty State)에서 이탈을 막는 UX 패턴입니다.',
+    category: '피드백/알림',
+    liveUrl: 'https://empty-states-showcase.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_empty_screen',
+    patterns: [
+      '첫 사용',
+      '검색 결과 없음',
+      '필터 결과 없음',
+      '오프라인',
+      '권한 필요',
+      '모두 완료',
+      '삭제 직후',
+      '오류 화면',
+      '잠김',
+    ],
+    keywords: ['empty state', 'first use', 'no results', 'offline', 'permission', 'error', 'locked', 'zero state'],
+    previewTheme: 'empty',
+    accentColor: '#10B981',
+    vibePrompt:
+      '사용자가 막막해하지 않도록 9가지 빈 화면(첫 사용, 검색/필터 결과 없음, 오프라인, 권한 요청, 모두 완료, 오류, 잠김 상태) UI를 구현해줘. 명확한 일러스트/아이콘, 공감 가는 한국어 마이크로카피, 다음 행동 CTA 버튼을 배치해.',
+  },
+  {
+    id: 'ui-web-screen',
+    title: '웹/모바일 화면 내비게이션',
+    subtitle: 'Web & Mobile Navigation Patterns',
+    description:
+      '하단 탭바, 상단 탭, 드로어, 브레드크럼, 고정 헤더, 무한 스크롤 등 화면 이동을 책임지는 9가지 핵심 내비게이션입니다.',
+    category: '내비게이션/화면',
+    liveUrl: 'https://ui-web-screen.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_web_screen',
+    patterns: [
+      '하단 탭바',
+      '상단 탭',
+      '드로어',
+      '브레드크럼',
+      '고정 헤더',
+      '플로팅 버튼',
+      '페이지네이션',
+      '무한 스크롤',
+      '뒤로 가기',
+    ],
+    keywords: ['tab bar', 'tabs', 'drawer', 'breadcrumb', 'sticky header', 'fab', 'pagination', 'infinite scroll'],
+    previewTheme: 'navigation',
+    accentColor: '#0EA5E9',
+    vibePrompt:
+      '모바일과 웹 환경에 모두 대응하는 내비게이션 패턴(하단 탭바, 상단 스와이프 탭, 사이드 드로어, 브레드크럼, 스크롤 고정 헤더, 페이지네이션/무한스크롤)을 React + Tailwind로 구현해줘. 활성 상태 표시와 부드러운 전환을 적용해.',
+  },
+  {
+    id: 'ui-menu-button',
+    title: '메뉴 아이콘 & 버튼',
+    subtitle: '9 Menu Button Patterns',
+    description:
+      '햄버거, 케밥, 미트볼, 와플, 벤토, 도너, 핫도그, 캔디박스, FAB까지 9가지 메뉴 트리거의 명칭과 동작을 정리했습니다.',
+    category: '내비게이션/화면',
+    liveUrl: 'https://ui-menu-button-showcase.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_menu_button',
+    patterns: [
+      '햄버거 메뉴',
+      '케밥 메뉴',
+      '미트볼 메뉴',
+      '와플 메뉴',
+      '벤토 메뉴',
+      '도너 메뉴',
+      '핫도그 메뉴',
+      '캔디박스 메뉴',
+      '플로팅 액션 버튼',
+    ],
+    keywords: ['hamburger', 'kebab', 'meatball', 'waffle', 'bento', 'doner', 'hotdog', 'candybox', 'fab', 'icon'],
+    previewTheme: 'menu-button',
+    accentColor: '#8B5CF6',
+    vibePrompt:
+      '햄버거/케밥/미트볼/와플/벤토/도너/핫도그/캔디박스/FAB 등 용도에 맞는 메뉴 트리거 버튼과 드롭다운/드로어 확장 인터랙션을 깔끔한 SVG 아이콘과 키보드 접근성(aria-expanded)을 갖춰 구현해줘.',
+  },
+  {
+    id: 'ui-search-name',
+    title: '검색 경험 & 필터링',
+    subtitle: 'Search & Discovery UX',
+    description:
+      '검색창, 자동완성, 최근/인기 검색어, 다중 필터, 정렬, 키워드 하이라이트 등 탐색 전환율을 높이는 9가지 검색 패턴입니다.',
+    category: '내비게이션/화면',
+    liveUrl: 'https://ui-search-name-showcase.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_search_name',
+    patterns: [
+      '검색창',
+      '자동완성',
+      '최근 검색어',
+      '인기 검색어',
+      '필터',
+      '정렬',
+      '검색어 강조',
+      '결과 없음',
+      '검색 범위 탭',
+    ],
+    keywords: ['search', 'autocomplete', 'recent', 'trending', 'filter', 'sort', 'highlight', 'scope tabs'],
+    previewTheme: 'search',
+    accentColor: '#3182F6',
+    vibePrompt:
+      '실시간 자동완성, 최근 검색어 삭제, 급상승 인기 검색어, 다중 필터 칩, 정렬 드롭다운, 매칭 키워드 하이라이트, 검색 범위 탭이 포함된 고도화된 검색 UI를 React로 구현해줘.',
+  },
+  {
+    id: 'ui-layout-name',
+    title: '페이지 레이아웃 구조',
+    subtitle: 'Modern Layout Architecture',
+    description:
+      '히어로 섹션, 벤토 그리드, 스플릿 스크린, 대시보드, 매거진, Z패턴 등 9가지 검증된 페이지 골격 아키텍처입니다.',
+    category: '레이아웃/스타일',
+    liveUrl: 'https://ui-layout-showcase.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_layout_name',
+    patterns: [
+      '히어로',
+      '벤토 그리드',
+      '스플릿',
+      '카드 그리드',
+      '대시보드',
+      '사이드바',
+      '매거진',
+      '풀 블리드',
+      'Z패턴',
+    ],
+    keywords: ['hero', 'bento grid', 'split screen', 'card grid', 'dashboard', 'sidebar', 'magazine', 'full bleed', 'z-pattern'],
+    previewTheme: 'layout',
+    accentColor: '#F59E0B',
+    vibePrompt:
+      '반응형 Tailwind CSS Grid/Flexbox를 활용해 히어로 섹션, 벤토 그리드(Bento Grid), 50:50 스플릿 스크린, 대시보드 사이드바 레이아웃, 카드 그리드를 깔끔한 여백 비율로 구성해줘.',
+  },
+  {
+    id: 'ui-modern',
+    title: '모던 UI 디자인 원칙',
+    subtitle: 'Modern UI Aesthetics Lab',
+    description:
+      '넉넉한 여백, 둥근 모서리, 큰 타이포그래피, 단일 포인트 컬러, 옅은 그림자, 다크 모드 등 현대적 심미성 9원칙입니다.',
+    category: '레이아웃/스타일',
+    liveUrl: 'https://ui-modern-showcase.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_Modern_Lab',
+    patterns: [
+      '넉넉한 여백',
+      '둥근 모서리',
+      '큰 제목',
+      '포인트 색 하나',
+      '옅은 그림자',
+      '얇은 구분선',
+      '카드로 묶기',
+      '회색 단계',
+      '다크 모드',
+    ],
+    keywords: ['whitespace', 'rounded', 'typography', 'accent color', 'shadow', 'hairline', 'neutral gray', 'dark mode'],
+    previewTheme: 'modern',
+    accentColor: '#191F28',
+    vibePrompt:
+      'Toss/Linear 스타일의 모던 UI 디자인 시스템(넉넉한 여백, 16~24px 라운딩, 굵은 헤드라인 계층, #3182F6 단일 포인트 컬러, 미세한 보더와 옅은 그림자, 뉴트럴 그레이 스케일, 다크 모드 전환)을 적용해줘.',
+  },
+  {
+    id: 'ui-calendar',
+    title: '날짜 & 시간 선택',
+    subtitle: 'Calendar & DatePicker Patterns',
+    description:
+      '인라인 달력, 팝오버, 바텀시트, 월 그리드, 휠 피커, 시간 슬롯, 범위 선택 등 9가지 날짜/시간 입력 UI를 제공합니다.',
+    category: '데이터/커머스/리서치',
+    liveUrl: 'https://ui-calendar-showcase.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/calendar_name',
+    patterns: [
+      '인라인 달력',
+      '팝오버 달력',
+      '바텀시트',
+      '월 그리드',
+      '휠 피커',
+      '직접 입력',
+      '시간 슬롯',
+      '범위 달력',
+      '빠른 선택',
+    ],
+    keywords: ['calendar', 'datepicker', 'range', 'time slot', 'wheel picker', 'month picker', 'preset'],
+    previewTheme: 'calendar',
+    accentColor: '#EC4899',
+    vibePrompt:
+      '한국어 로케일(월~일, 오늘 강조, 공휴일/주말 색상)을 지원하는 날짜·시간 선택 UI를 구현해줘. 인라인/팝오버 달력, 시작일-종료일 범위 선택(Range), 빠른 기간 프리셋 버튼, 시간 슬롯 선택을 포함해.',
+  },
+  {
+    id: 'ui-graph-name',
+    title: '데이터 시각화 & 차트',
+    subtitle: 'Toss-Style Chart Patterns',
+    description:
+      '막대, 선, 도넛, 스파크라인, 게이지, 진행 링, 히트맵, KPI 카드, 누적 막대 등 9가지 금융·비즈니스 차트 패턴입니다.',
+    category: '데이터/커머스/리서치',
+    liveUrl: 'https://toss-chart-patterns.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/graph_name',
+    patterns: [
+      '막대 그래프',
+      '선 그래프',
+      '도넛 차트',
+      '스파크라인',
+      '게이지',
+      '진행 링',
+      '히트맵',
+      'KPI 카드',
+      '누적 막대',
+    ],
+    keywords: ['bar chart', 'line chart', 'donut', 'sparkline', 'gauge', 'progress ring', 'heatmap', 'kpi', 'stacked bar'],
+    previewTheme: 'chart',
+    accentColor: '#3182F6',
+    vibePrompt:
+      '순수 SVG와 React로 호버 툴팁과 부드러운 진입 애니메이션이 있는 데이터 시각화 컴포넌트(막대/선/도넛/스파크라인/게이지/진행 링/히트맵/KPI 카드/누적 막대)를 Toss 스타일의 깔끔한 숫자와 컬러 팔레트로 구현해줘.',
+  },
+  {
+    id: 'ui-shop-app',
+    title: '커머스 콘텐츠 뷰',
+    subtitle: 'Commerce UI Showcase',
+    description:
+      '리스트, 그리드, 카드, 캐러셀, 비교 테이블, 배송 타임라인, 아코디언 FAQ, 무한 스크롤, 메이슨리 9가지 커머스 뷰입니다.',
+    category: '데이터/커머스/리서치',
+    liveUrl: 'https://commerce-ui-showcase.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_shopping_app',
+    patterns: [
+      '리스트',
+      '그리드',
+      '카드',
+      '캐러셀',
+      '테이블',
+      '타임라인',
+      '아코디언',
+      '무한 스크롤',
+      '메이슨리',
+    ],
+    keywords: ['commerce', 'shop', 'list', 'grid', 'card', 'carousel', 'table', 'timeline', 'accordion', 'masonry'],
+    previewTheme: 'commerce',
+    accentColor: '#F97316',
+    vibePrompt:
+      '모바일 커머스 앱을 위한 리스트/그리드 뷰 전환, 상품 카드(할인가·배지·찜 버튼), 스와이프 캐러셀, 옵션 비교 테이블, 주문/배송 타임라인, FAQ 아코디언, 메이슨리 레이아웃을 구현해줘.',
+  },
+  {
+    id: 'ui-research',
+    title: 'UX 리서치 & 실험',
+    subtitle: 'UX Research & Analytics Lab',
+    description:
+      '사용자 인터뷰, 사용성 테스트, A/B 테스트, 카드 소팅, 트리 테스트, 설문, 히트맵, 퍼널, 다이어리 스터디 9가지 도구입니다.',
+    category: '데이터/커머스/리서치',
+    liveUrl: 'https://ux-research-showcase.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_Research',
+    patterns: [
+      '사용자 인터뷰',
+      '사용성 테스트',
+      'A/B 테스트',
+      '카드 소팅',
+      '트리 테스트',
+      '설문조사',
+      '히트맵',
+      '퍼널 분석',
+      '다이어리 스터디',
+    ],
+    keywords: ['ux research', 'interview', 'usability', 'ab test', 'card sorting', 'tree test', 'survey', 'funnel', 'diary'],
+    previewTheme: 'research',
+    accentColor: '#14B8A6',
+    vibePrompt:
+      '프로덕트 팀을 위한 인터랙티브 UX 리서치 대시보드(A/B 테스트 전환율 비교, 퍼널 이탈률 시각화, 클릭 히트맵 오버레이, 드래그 앤 드롭 카드 소팅, 설문/인터뷰 태깅)를 React + Tailwind로 구현해줘.',
+  },
+];
