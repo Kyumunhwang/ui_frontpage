@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AlertCircle, ExternalLink, Github, Monitor, Smartphone, Tablet, X } from 'lucide-react';
 import { ShowcaseProject } from '../data/showcaseCatalog';
+import { sanitizeHttpUrl } from '../utils/urlSecurity';
 
 interface QuickPreviewModalProps {
   project: ShowcaseProject | null;
@@ -26,6 +27,9 @@ export const QuickPreviewModal: React.FC<QuickPreviewModalProps> = ({ project, o
   }, [project, onClose]);
 
   if (!project) return null;
+
+  const safeLiveUrl = sanitizeHttpUrl(project.liveUrl);
+  const safeGithubUrl = sanitizeHttpUrl(project.githubUrl);
 
   const viewportWidthClass =
     viewport === 'mobile'
@@ -99,24 +103,28 @@ export const QuickPreviewModal: React.FC<QuickPreviewModalProps> = ({ project, o
 
           {/* Right Actions */}
           <div className="flex items-center gap-2">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E8EB] px-3 py-1.5 text-xs font-semibold text-[#4E5968] hover:bg-[#F2F4F6] dark:border-[#2C323D] dark:text-[#D1D5DB] dark:hover:bg-[#232732]"
-            >
-              <Github className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">GitHub</span>
-            </a>
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#3182F6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1B64DA]"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-              새 탭에서 열기
-            </a>
+            {safeGithubUrl && (
+              <a
+                href={safeGithubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E8EB] px-3 py-1.5 text-xs font-semibold text-[#4E5968] hover:bg-[#F2F4F6] dark:border-[#2C323D] dark:text-[#D1D5DB] dark:hover:bg-[#232732]"
+              >
+                <Github className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">GitHub</span>
+              </a>
+            )}
+            {safeLiveUrl && (
+              <a
+                href={safeLiveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#3182F6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1B64DA]"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                새 탭에서 열기
+              </a>
+            )}
             <button
               type="button"
               onClick={onClose}
@@ -140,20 +148,54 @@ export const QuickPreviewModal: React.FC<QuickPreviewModalProps> = ({ project, o
 
         {/* Iframe Container */}
         <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#F2F4F6] p-3 dark:bg-[#0B0D11]">
-          {isLoading && (
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-[#4E5968] shadow-md dark:bg-[#1E222B] dark:text-[#D1D5DB]">
-                <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#3182F6] border-t-transparent" />
-                쇼케이스 불러오는 중...
-              </div>
+          {!safeLiveUrl ? (
+            <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-600 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400">
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>유효한 http:// 또는 https:// URL이 아니어서 미리보기를 차단했습니다.</span>
             </div>
+          ) : project.embedBlocked ? (
+            <a
+              href={safeLiveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[#D1D6DB] bg-white p-6 text-center transition-colors hover:border-[#3182F6] hover:bg-[#F8FAFC] dark:border-[#2C323D] dark:bg-[#181B21] dark:hover:border-[#3182F6] dark:hover:bg-[#1E222B]"
+            >
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F3FF] text-[#3182F6] dark:bg-[#3182F6]/20 dark:text-[#60A5FA]">
+                <ExternalLink className="h-6 w-6" />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-[#191F28] dark:text-white">
+                  보안 헤더(X-Frame-Options)로 인해 임베드 미리보기가 제한된 사이트입니다
+                </p>
+                <p className="mt-1 text-xs text-[#8B95A1]">
+                  화면을 클릭하면 <strong>{project.title}</strong> 사이트가 새 창에서 열립니다.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#3182F6] px-4 py-2 text-xs font-semibold text-white">
+                <ExternalLink className="h-3.5 w-3.5" />
+                새 창으로 열기
+              </span>
+            </a>
+          ) : (
+            <>
+              {isLoading && (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <div className="flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-[#4E5968] shadow-md dark:bg-[#1E222B] dark:text-[#D1D5DB]">
+                    <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#3182F6] border-t-transparent" />
+                    쇼케이스 불러오는 중...
+                  </div>
+                </div>
+              )}
+              <iframe
+                src={safeLiveUrl}
+                title={project.title}
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                referrerPolicy="no-referrer"
+                onLoad={() => setIsLoading(false)}
+                className={`h-full rounded-xl border border-[#E5E8EB] bg-white shadow-lg transition-all duration-300 dark:border-[#2C323D] ${viewportWidthClass}`}
+              />
+            </>
           )}
-          <iframe
-            src={project.liveUrl}
-            title={project.title}
-            onLoad={() => setIsLoading(false)}
-            className={`h-full rounded-xl border border-[#E5E8EB] bg-white shadow-lg transition-all duration-300 dark:border-[#2C323D] ${viewportWidthClass}`}
-          />
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Check, Code2, Copy, Plus, X } from 'lucide-react';
+import { AlertCircle, Check, Code2, Copy, Plus, X } from 'lucide-react';
 import { ShowcaseCategory, ShowcaseProject } from '../data/showcaseCatalog';
+import { isSafeHttpUrl, sanitizeHttpUrl } from '../utils/urlSecurity';
 
 interface AddProjectModalProps {
   isOpen: boolean;
@@ -29,6 +30,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
   const [patternsInput, setPatternsInput] = useState('');
   const [vibePrompt, setVibePrompt] = useState('');
   const [copiedCode, setCopiedCode] = useState(false);
+  const [urlError, setUrlError] = useState<string | null>(null);
 
   const generatedProject = useMemo<ShowcaseProject>(() => {
     const slug = (title || 'new-showcase')
@@ -46,8 +48,8 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
       subtitle: subtitle.trim() || 'Custom UI Pattern Lab',
       description: description.trim() || '새로 추가한 인터랙티브 UI/UX 쇼케이스입니다.',
       category,
-      liveUrl: liveUrl.trim() || 'https://example.onrender.com',
-      githubUrl: githubUrl.trim() || 'https://github.com/Kyumunhwang',
+      liveUrl: sanitizeHttpUrl(liveUrl, 'https://example.onrender.com'),
+      githubUrl: sanitizeHttpUrl(githubUrl, 'https://github.com/Kyumunhwang'),
       patterns: patterns.length > 0 ? patterns : ['패턴 1', '패턴 2', '패턴 3'],
       keywords: patterns,
       previewTheme: 'modern',
@@ -67,9 +69,26 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
 
   if (!isOpen) return null;
 
+  const handleClose = () => {
+    setUrlError(null);
+    onClose();
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim() || !liveUrl.trim()) return;
+
+    if (!isSafeHttpUrl(liveUrl)) {
+      setUrlError('라이브 URL은 http:// 또는 https:// 로 시작하는 유효한 주소여야 합니다.');
+      return;
+    }
+
+    if (githubUrl.trim() && !isSafeHttpUrl(githubUrl)) {
+      setUrlError('GitHub URL은 http:// 또는 https:// 로 시작하는 유효한 주소여야 합니다.');
+      return;
+    }
+
+    setUrlError(null);
     onAddProject(generatedProject);
     setTitle('');
     setSubtitle('');
@@ -90,7 +109,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-      onClick={onClose}
+      onClick={handleClose}
       role="dialog"
       aria-modal="true"
       aria-label="새 라이브러리 추가"
@@ -110,7 +129,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             aria-label="닫기"
             className="rounded-xl p-1.5 text-[#8B95A1] hover:bg-[#F2F4F6] hover:text-[#191F28] dark:hover:bg-[#232732] dark:hover:text-white"
           >
@@ -174,7 +193,10 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                 type="url"
                 required
                 value={liveUrl}
-                onChange={(e) => setLiveUrl(e.target.value)}
+                onChange={(e) => {
+                  setLiveUrl(e.target.value);
+                  if (urlError) setUrlError(null);
+                }}
                 placeholder="https://my-ui-lab.onrender.com"
                 className="w-full rounded-xl border border-[#E5E8EB] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#191F28] focus:border-[#3182F6] focus:bg-white focus:outline-none dark:border-[#2C323D] dark:bg-[#1E222B] dark:text-white"
               />
@@ -188,7 +210,10 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
             <input
               type="url"
               value={githubUrl}
-              onChange={(e) => setGithubUrl(e.target.value)}
+              onChange={(e) => {
+                setGithubUrl(e.target.value);
+                if (urlError) setUrlError(null);
+              }}
               placeholder="https://github.com/Kyumunhwang/..."
               className="w-full rounded-xl border border-[#E5E8EB] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#191F28] focus:border-[#3182F6] focus:bg-white focus:outline-none dark:border-[#2C323D] dark:bg-[#1E222B] dark:text-white"
             />
@@ -254,10 +279,20 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
             </pre>
           </div>
 
+          {urlError && (
+            <div
+              role="alert"
+              className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-600 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400"
+            >
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>{urlError}</span>
+            </div>
+          )}
+
           <div className="flex items-center justify-end gap-2 pt-2">
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               className="rounded-xl border border-[#E5E8EB] px-4 py-2.5 text-sm font-semibold text-[#4E5968] hover:bg-[#F2F4F6] dark:border-[#2C323D] dark:text-[#D1D5DB] dark:hover:bg-[#232732]"
             >
               취소

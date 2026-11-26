@@ -4,10 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev:hub": "vite --port 3006 --strictPort",
-    "dev": "vite --port 3006",
+    "dev:hub": "vite --port 3001 --strictPort",
     "build": "tsc && vite build",
-    "preview": "vite preview --port 3006"
+    "preview": "vite preview --port 3001"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",

@@ -31,6 +31,7 @@ export interface ShowcaseProject {
   previewTheme: PreviewTheme;
   accentColor: string;
   vibePrompt: string;
+  embedBlocked?: boolean;
   isCustom?: boolean;
 }
 
@@ -78,6 +79,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     category: '피드백/알림',
     liveUrl: 'https://ui-popup-and-modal.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_popup_and_modal',
+    embedBlocked: true,
     patterns: [
       '팝업 vs 모달',
       '토스트 vs 스낵바',
@@ -104,6 +106,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     category: '피드백/알림',
     liveUrl: 'https://empty-states-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_empty_screen',
+    embedBlocked: true,
     patterns: [
       '첫 사용',
       '검색 결과 없음',
@@ -182,6 +185,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     category: '내비게이션/화면',
     liveUrl: 'https://ui-search-name-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_search_name',
+    embedBlocked: true,
     patterns: [
       '검색창',
       '자동완성',
@@ -208,6 +212,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     category: '레이아웃/스타일',
     liveUrl: 'https://ui-layout-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_layout_name',
+    embedBlocked: true,
     patterns: [
       '히어로',
       '벤토 그리드',
@@ -234,6 +239,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     category: '레이아웃/스타일',
     liveUrl: 'https://ui-modern-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_Modern_Lab',
+    embedBlocked: true,
     patterns: [
       '넉넉한 여백',
       '둥근 모서리',
@@ -260,6 +266,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     category: '데이터/커머스/리서치',
     liveUrl: 'https://ui-calendar-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/calendar_name',
+    embedBlocked: true,
     patterns: [
       '인라인 달력',
       '팝오버 달력',
@@ -338,6 +345,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     category: '데이터/커머스/리서치',
     liveUrl: 'https://ux-research-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_Research',
+    embedBlocked: true,
     patterns: [
       '사용자 인터뷰',
       '사용성 테스트',

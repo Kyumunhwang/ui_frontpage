@@ -1,6 +1,7 @@
 import React from 'react';
 import { Copy, ExternalLink, Eye, Github, Sparkles } from 'lucide-react';
 import { PreviewTheme, ShowcaseProject } from '../data/showcaseCatalog';
+import { sanitizeHttpUrl } from '../utils/urlSecurity';
 
 interface ProjectCardProps {
   project: ShowcaseProject;
@@ -206,35 +207,68 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   onTagClick,
 }) => {
   const normalizedQuery = searchQuery.trim().toLowerCase();
+  const safeLiveUrl = sanitizeHttpUrl(project.liveUrl);
+  const safeGithubUrl = sanitizeHttpUrl(project.githubUrl);
+  const opensInNewTab = Boolean(project.embedBlocked) && Boolean(safeLiveUrl);
+
+  const previewClassName =
+    'relative flex h-36 w-full cursor-pointer flex-col overflow-hidden border-b border-[#F2F4F6] bg-[#F8FAFC] transition-colors group-hover:bg-[#F2F6FC] dark:border-[#262B35] dark:bg-[#12151B] dark:group-hover:bg-[#161B24]';
+
+  const previewContent = (
+    <>
+      <div className="flex items-center justify-between px-3 pt-2.5">
+        <span className="rounded-lg bg-white/95 px-2 py-0.5 text-[11px] font-semibold text-[#4E5968] shadow-sm dark:bg-[#1E222B]/95 dark:text-[#D1D5DB]">
+          {project.category}
+        </span>
+        <span className="flex items-center gap-1 rounded-lg bg-[#191F28]/75 px-2 py-0.5 text-[11px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
+          {opensInNewTab ? (
+            <>
+              <ExternalLink className="h-3 w-3" />
+              새 창 열기
+            </>
+          ) : (
+            <>
+              <Eye className="h-3 w-3" />
+              퀵 프리뷰
+            </>
+          )}
+        </span>
+      </div>
+      <div className="flex-1 overflow-hidden">
+        <MiniPreviewIllustration theme={project.previewTheme} accentColor={project.accentColor} />
+      </div>
+    </>
+  );
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#E5E8EB] bg-white transition-all duration-200 hover:-translate-y-1 hover:border-[#D1D6DB] hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] dark:border-[#262B35] dark:bg-[#181B21] dark:hover:border-[#374151] dark:hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
       {/* Mini Preview Header */}
-      <div
-        onClick={() => onQuickPreview(project)}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onQuickPreview(project);
-          }
-        }}
-        className="relative flex h-36 w-full cursor-pointer flex-col overflow-hidden border-b border-[#F2F4F6] bg-[#F8FAFC] transition-colors group-hover:bg-[#F2F6FC] dark:border-[#262B35] dark:bg-[#12151B] dark:group-hover:bg-[#161B24]"
-      >
-        <div className="flex items-center justify-between px-3 pt-2.5">
-          <span className="rounded-lg bg-white/95 px-2 py-0.5 text-[11px] font-semibold text-[#4E5968] shadow-sm dark:bg-[#1E222B]/95 dark:text-[#D1D5DB]">
-            {project.category}
-          </span>
-          <span className="flex items-center gap-1 rounded-lg bg-[#191F28]/75 px-2 py-0.5 text-[11px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
-            <Eye className="h-3 w-3" />
-            퀵 프리뷰
-          </span>
+      {opensInNewTab ? (
+        <a
+          href={safeLiveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.title} 새 창에서 열기`}
+          className={previewClassName}
+        >
+          {previewContent}
+        </a>
+      ) : (
+        <div
+          onClick={() => onQuickPreview(project)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onQuickPreview(project);
+            }
+          }}
+          className={previewClassName}
+        >
+          {previewContent}
         </div>
-        <div className="flex-1 overflow-hidden">
-          <MiniPreviewIllustration theme={project.previewTheme} accentColor={project.accentColor} />
-        </div>
-      </div>
+      )}
 
       {/* Body */}
       <div className="flex flex-1 flex-col p-5">
@@ -281,15 +315,26 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
         {/* Footer Actions */}
         <div className="mt-auto flex items-center gap-2 border-t border-[#F2F4F6] pt-3.5 dark:border-[#262B35]">
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#E8F3FF] px-3 py-2 text-xs font-bold text-[#3182F6] transition-colors hover:bg-[#D4E7FF] dark:bg-[#3182F6]/15 dark:text-[#60A5FA] dark:hover:bg-[#3182F6]/25"
-          >
-            <ExternalLink className="h-3.5 w-3.5" />
-            라이브 열기
-          </a>
+          {safeLiveUrl ? (
+            <a
+              href={safeLiveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#E8F3FF] px-3 py-2 text-xs font-bold text-[#3182F6] transition-colors hover:bg-[#D4E7FF] dark:bg-[#3182F6]/15 dark:text-[#60A5FA] dark:hover:bg-[#3182F6]/25"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              라이브 열기
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="inline-flex flex-1 cursor-not-allowed items-center justify-center gap-1.5 rounded-xl bg-[#F2F4F6] px-3 py-2 text-xs font-bold text-[#8B95A1] dark:bg-[#232732] dark:text-[#6B7280]"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              유효하지 않은 URL
+            </button>
+          )}
 
           <button
             type="button"
@@ -301,16 +346,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             프롬프트
           </button>
 
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${project.title} GitHub 저장소 열기`}
-            title="GitHub 저장소"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E5E8EB] bg-white text-[#4E5968] transition-colors hover:bg-[#F2F4F6] hover:text-[#191F28] dark:border-[#2C323D] dark:bg-[#1E222B] dark:text-[#D1D5DB] dark:hover:bg-[#262B35] dark:hover:text-white"
-          >
-            <Github className="h-3.5 w-3.5" />
-          </a>
+          {safeGithubUrl && (
+            <a
+              href={safeGithubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} GitHub 저장소 열기`}
+              title="GitHub 저장소"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E5E8EB] bg-white text-[#4E5968] transition-colors hover:bg-[#F2F4F6] hover:text-[#191F28] dark:border-[#2C323D] dark:bg-[#1E222B] dark:text-[#D1D5DB] dark:hover:bg-[#262B35] dark:hover:text-white"
+            >
+              <Github className="h-3.5 w-3.5" />
+            </a>
+          )}
         </div>
       </div>
     </article>

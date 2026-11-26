@@ -10,6 +10,11 @@ import {
   ShowcaseCategory,
   ShowcaseProject,
 } from './data/showcaseCatalog';
+import {
+  isSafeHttpUrl,
+  sanitizeCustomProjects,
+  sanitizeHttpUrl,
+} from './utils/urlSecurity';
 
 const CUSTOM_STORAGE_KEY = 'ui-vibe-hub-custom-projects';
 const THEME_STORAGE_KEY = 'ui-vibe-hub-theme';
@@ -32,7 +37,7 @@ export function App() {
     if (typeof window === 'undefined') return [];
     try {
       const saved = localStorage.getItem(CUSTOM_STORAGE_KEY);
-      return saved ? (JSON.parse(saved) as ShowcaseProject[]) : [];
+      return saved ? sanitizeCustomProjects(JSON.parse(saved)) : [];
     } catch {
       return [];
     }
@@ -113,10 +118,21 @@ export function App() {
   };
 
   const handleAddProject = (newProject: ShowcaseProject) => {
-    const updated = [...customProjects, newProject];
+    if (!isSafeHttpUrl(newProject.liveUrl)) {
+      showToast('유효한 http:// 또는 https:// 라이브 URL만 등록할 수 있습니다.');
+      return;
+    }
+
+    const sanitizedProject: ShowcaseProject = {
+      ...newProject,
+      liveUrl: newProject.liveUrl.trim(),
+      githubUrl: sanitizeHttpUrl(newProject.githubUrl, ''),
+    };
+
+    const updated = [...customProjects, sanitizedProject];
     setCustomProjects(updated);
     localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(updated));
-    showToast(`"${newProject.title}" 라이브러리가 포털에 추가되었습니다.`);
+    showToast(`"${sanitizedProject.title}" 라이브러리가 포털에 추가되었습니다.`);
   };
 
   return (
