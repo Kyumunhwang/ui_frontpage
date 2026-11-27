@@ -196,6 +196,99 @@ const MiniPreviewIllustration: React.FC<{ theme: PreviewTheme; accentColor: stri
           </div>
         </div>
       );
+    case 'ftue':
+      return (
+        <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-5">
+          <div className="flex items-center gap-1.5">
+            <span className="h-2 w-5 rounded-full bg-[#3182F6]" />
+            <span className="h-2 w-2 rounded-full bg-[#D1D6DB] dark:bg-[#374151]" />
+            <span className="h-2 w-2 rounded-full bg-[#D1D6DB] dark:bg-[#374151]" />
+          </div>
+          <div className="w-full max-w-[175px] rounded-xl bg-white px-3 py-2 text-center shadow-sm dark:bg-[#232732]">
+            <p className="text-[10px] font-bold text-[#191F28] dark:text-white">환영합니다 👋</p>
+            <div className="mx-auto mt-1.5 h-3 w-16 rounded-md bg-[#3182F6]" />
+          </div>
+        </div>
+      );
+    case 'interruption':
+      return (
+        <div className="flex h-full w-full flex-col justify-center gap-1.5 px-5">
+          {[
+            { label: 'Lv.1 뱃지', width: 'w-1/2', color: 'bg-emerald-400/70' },
+            { label: 'Lv.3 배너', width: 'w-3/4', color: 'bg-amber-400/80' },
+            { label: 'Lv.5 모달', width: 'w-full', color: 'bg-rose-500/85' },
+          ].map((lvl) => (
+            <div key={lvl.label} className="flex items-center gap-2">
+              <span className="w-12 shrink-0 text-[9px] font-semibold text-[#4E5968] dark:text-[#D1D5DB]">
+                {lvl.label}
+              </span>
+              <div className="h-2.5 flex-1 rounded-full bg-white dark:bg-[#232732]">
+                <div className={`h-full rounded-full ${lvl.width} ${lvl.color}`} />
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+    case 'number-graphics':
+      return (
+        <div className="flex h-full w-full items-center justify-center gap-2.5 px-4">
+          <div className="flex flex-col rounded-xl bg-white px-3 py-2 shadow-sm dark:bg-[#232732]">
+            <span className="text-[9px] font-semibold text-[#8B95A1]">매출 성장률</span>
+            <span className="text-sm font-extrabold tabular-nums text-[#191F28] dark:text-white">
+              +28.4%
+            </span>
+          </div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-full border-4 border-[#3182F6] border-r-[#E5E8EB] text-[10px] font-bold text-[#3182F6] dark:border-r-[#374151]">
+            78%
+          </div>
+        </div>
+      );
+    case 'text-effect':
+      return (
+        <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-5">
+          <div className="flex items-center gap-1 text-sm font-extrabold tracking-tight text-[#191F28] dark:text-white">
+            <span>Kinetic</span>
+            <span className="rounded bg-violet-100 px-1.5 py-0.5 text-violet-600 dark:bg-violet-500/20 dark:text-violet-300">
+              Type
+            </span>
+            <span className="inline-block h-4 w-0.5 animate-pulse bg-[#3182F6]" />
+          </div>
+          <span className="text-[9px] font-medium text-[#8B95A1]">Typewriter · Scramble · Blur-In</span>
+        </div>
+      );
+    case 'button':
+      return (
+        <div className="flex h-full w-full flex-wrap items-center justify-center gap-1.5 px-4 py-3">
+          <span className="rounded-lg bg-[#3182F6] px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
+            기본
+          </span>
+          <span className="rounded-lg bg-[#1B64DA] px-2.5 py-1 text-[10px] font-bold text-white ring-2 ring-[#3182F6]/30">
+            포커스
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-500 px-2.5 py-1 text-[10px] font-bold text-white">
+            ✓ 성공
+          </span>
+          <span className="rounded-lg bg-[#E5E8EB] px-2.5 py-1 text-[10px] font-bold text-[#8B95A1] dark:bg-[#232732]">
+            비활성
+          </span>
+        </div>
+      );
+    case 'visual-motion':
+      return (
+        <div className="flex h-full w-full items-center justify-center gap-2 px-5">
+          <div className="h-12 w-12 -translate-y-1 rounded-xl border border-sky-200 bg-white p-2 shadow-md dark:border-sky-500/30 dark:bg-[#232732]">
+            <div className="h-2 w-6 rounded-full bg-sky-500" />
+            <div className="mt-1.5 h-1.5 w-8 rounded-full bg-[#E5E8EB] dark:bg-[#374151]" />
+          </div>
+          <div className="h-12 w-12 translate-y-1 rounded-xl border border-[#E5E8EB] bg-white p-2 shadow-sm dark:border-[#2F3542] dark:bg-[#232732]">
+            <div className="h-2 w-5 rounded-full bg-[#3182F6]" />
+            <div className="mt-1.5 h-1.5 w-7 rounded-full bg-[#E5E8EB] dark:bg-[#374151]" />
+          </div>
+          <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[9px] font-bold text-sky-600 dark:bg-sky-500/20 dark:text-sky-300">
+            60fps
+          </span>
+        </div>
+      );
   }
 };
 

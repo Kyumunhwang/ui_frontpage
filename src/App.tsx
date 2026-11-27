@@ -19,7 +19,7 @@ import {
 const CUSTOM_STORAGE_KEY = 'ui-vibe-hub-custom-projects';
 const THEME_STORAGE_KEY = 'ui-vibe-hub-theme';
 
-const QUICK_SEARCH_CHIPS = ['토스트', '바텀시트', '벤토 그리드', '차트', '달력', '모달', '다크 모드'];
+const QUICK_SEARCH_CHIPS = ['토스트', '온보딩', '버튼', '벤토 그리드', '차트', '타이핑', '패럴랙스'];
 
 export function App() {
   const [searchQuery, setSearchQuery] = useState('');

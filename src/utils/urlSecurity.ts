@@ -24,6 +24,12 @@ const VALID_PREVIEW_THEMES: ReadonlySet<PreviewTheme> = new Set([
   'chart',
   'commerce',
   'research',
+  'ftue',
+  'interruption',
+  'number-graphics',
+  'text-effect',
+  'button',
+  'visual-motion',
 ]);
 
 /**

@@ -16,7 +16,13 @@ export type PreviewTheme =
   | 'calendar'
   | 'chart'
   | 'commerce'
-  | 'research';
+  | 'research'
+  | 'ftue'
+  | 'interruption'
+  | 'number-graphics'
+  | 'text-effect'
+  | 'button'
+  | 'visual-motion';
 
 export interface ShowcaseProject {
   id: string;
@@ -362,5 +368,165 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     accentColor: '#14B8A6',
     vibePrompt:
       '프로덕트 팀을 위한 인터랙티브 UX 리서치 대시보드(A/B 테스트 전환율 비교, 퍼널 이탈률 시각화, 클릭 히트맵 오버레이, 드래그 앤 드롭 카드 소팅, 설문/인터뷰 태깅)를 React + Tailwind로 구현해줘.',
+  },
+  {
+    id: 'ui-first-time-user-experience',
+    title: '첫화면 & 온보딩 경험',
+    subtitle: 'First-Time User Experience (FTUE)',
+    description:
+      '스플래시, 온보딩 슬라이드, 권한 요청, 코치마크, 간편 로그인, 약관 동의, 프로필 설정 등 첫 사용자 경험을 설계하는 9가지 패턴입니다.',
+    category: '내비게이션/화면',
+    liveUrl: 'https://ftue-onboarding-showcase.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_first-time_user_experience',
+    embedBlocked: true,
+    patterns: [
+      '스플래시',
+      '온보딩',
+      '권한 요청',
+      '코치마크',
+      '간편 로그인',
+      '약관 동의',
+      '프로필 설정',
+      '스켈레톤',
+      '웰컴 화면',
+    ],
+    keywords: ['ftue', 'first-time user experience', '첫화면', 'onboarding', 'splash', 'login', 'terms', 'skeleton', 'welcome'],
+    previewTheme: 'ftue',
+    accentColor: '#3182F6',
+    vibePrompt:
+      '신규 사용자가 이탈하지 않고 자연스럽게 첫 가치를 경험하도록 FTUE(스플래시, 3단계 온보딩, 맥락적 권한 요청, 간편 소셜 로그인, 전체/개별 약관 동의 바텀시트, 프로필 설정, 웰컴 화면)를 Toss 스타일로 구현해줘.',
+  },
+  {
+    id: 'ui-interruption-level',
+    title: '인터럽션 레벨 & 알림 피드백',
+    subtitle: 'Interruption Level & Feedback Guide',
+    description:
+      '1단계 암시적 피드백부터 5단계 완전 차단까지, 사용자 흐름 방해 수준(Interruption Level)에 맞춘 9가지 알림 컴포넌트 가이드입니다.',
+    category: '피드백/알림',
+    liveUrl: 'https://ui-alarm-feedback-showcase.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_interruption_level',
+    patterns: [
+      '토스트',
+      '스낵바',
+      '배너',
+      '모달',
+      '바텀시트',
+      '인라인 오류',
+      '툴팁',
+      '코치마크',
+      '뱃지',
+    ],
+    keywords: ['interruption level', '알림', '방해 수준', '1단계', '5단계', 'toast', 'snackbar', 'banner', 'modal', 'badge'],
+    previewTheme: 'interruption',
+    accentColor: '#EF4444',
+    vibePrompt:
+      '메시지 중요도와 방해 수준(Interruption Level 1~5단계: 암시적 뱃지/툴팁 → 일시적 토스트/스낵바 → 지속적 배너 → 부분 차단 바텀시트 → 완전 차단 모달)에 따라 적절한 피드백 컴포넌트를 선택해 구현해줘.',
+  },
+  {
+    id: 'ui-number-graphics',
+    title: '숫자 그래픽 & 데이터 시각화',
+    subtitle: 'Data Visualization & Number Graphics',
+    description:
+      '숫자의 흐름과 비율을 직관적으로 전달하는 막대, 선, 도넛, 스파크라인, 게이지, 진행 링, 히트맵, KPI 카드, 누적 막대 9종 라이브러리입니다.',
+    category: '데이터/커머스/리서치',
+    liveUrl: 'https://number-graphics-library.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_Data_Visualization_and_Number_Graphics',
+    patterns: [
+      '막대 그래프',
+      '선 그래프',
+      '도넛 차트',
+      '스파크라인',
+      '게이지',
+      '진행 링',
+      '히트맵',
+      'KPI 카드',
+      '누적 막대',
+    ],
+    keywords: ['data visualization', 'number graphics', 'kpi', 'sparkline', 'gauge', 'heatmap', 'donut', 'bar chart', '숫자'],
+    previewTheme: 'number-graphics',
+    accentColor: '#2563EB',
+    vibePrompt:
+      '금융·비즈니스 지표와 숫자 변화를 한눈에 파악할 수 있는 Number Graphics 컴포넌트(KPI 카드, 스파크라인, 게이지, 진행 링, 도넛/막대/선/누적 막대 차트, 히트맵)를 깔끔한 tabular-nums 타이포그래피와 함께 구현해줘.',
+  },
+  {
+    id: 'ui-text-effect',
+    title: '텍스트 이펙트 & 타이포 모션',
+    subtitle: 'Text Effect & Kinetic Typography',
+    description:
+      '타이핑, 페이드 업, 글자 순차 등장, 카운트 업, 스크램블, 마스크 리빌, 하이라이트, 단어 교체, 블러 인 등 9가지 텍스트 애니메이션입니다.',
+    category: '레이아웃/스타일',
+    liveUrl: 'https://ui-text-effect.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_text_effect',
+    patterns: [
+      '타이핑',
+      '페이드 업',
+      '글자 순차 등장',
+      '카운트 업',
+      '스크램블',
+      '마스크 리빌',
+      '하이라이트',
+      '단어 교체',
+      '블러 인',
+    ],
+    keywords: ['text effect', 'typography', 'typewriter', 'fade up', 'stagger', 'count up', 'scramble', 'mask reveal', 'blur in'],
+    previewTheme: 'text-effect',
+    accentColor: '#8B5CF6',
+    vibePrompt:
+      '랜딩 페이지와 히어로 섹션의 몰입감을 높이는 텍스트 애니메이션(타이핑, 페이드 업, 글자 순차 등장, 숫자 카운트 업, 스크램블, 마스크 리빌, 형광펜 하이라이트, 단어 교체, 블러 인)을 부드러운 easing과 재생 제어와 함께 구현해줘.',
+  },
+  {
+    id: 'ui-button-states',
+    title: '버튼 상태 & 인터랙션',
+    subtitle: 'Button States Showcase',
+    description:
+      '기본, 호버, 눌림, 포커스, 비활성, 로딩, 성공, 오류, 선택됨까지 버튼이 가질 수 있는 9가지 모든 상태 피드백을 정리했습니다.',
+    category: '피드백/알림',
+    liveUrl: 'https://ui-button-states-showcase.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_button',
+    patterns: [
+      '기본',
+      '호버',
+      '눌림',
+      '포커스',
+      '비활성',
+      '로딩',
+      '성공',
+      '오류',
+      '선택됨',
+    ],
+    keywords: ['button', 'states', 'hover', 'pressed', 'active', 'focus', 'disabled', 'loading', 'success', 'error', 'selected'],
+    previewTheme: 'button',
+    accentColor: '#3182F6',
+    vibePrompt:
+      '마이크로 인터랙션이 살아있는 버튼 상태 시스템(Default, Hover, Pressed scale, Focus-visible ring, Disabled, Loading spinner, Success/Error 전환, Selected 토글)을 접근성(aria-busy, disabled)을 준수해 구현해줘.',
+  },
+  {
+    id: 'ui-layout-visual-design',
+    title: '레이아웃 & 비주얼 모션',
+    subtitle: 'Layout & Visual Design Effects',
+    description:
+      '페이드 인, 슬라이드 업, 스태거, 패럴랙스, 스크롤 리빌, 스티키, 마그네틱 버튼, 마퀴 등 홈페이지를 돋보이게 하는 12가지 비주얼 효과입니다.',
+    category: '레이아웃/스타일',
+    liveUrl: 'https://homepage-effects-showcase.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_layout_and_visual_design',
+    patterns: [
+      '페이드 인',
+      '슬라이드 업',
+      '스태거',
+      '패럴랙스',
+      '스크롤 리빌',
+      '스티키',
+      '호버 리프트',
+      '마그네틱 버튼',
+      '마퀴',
+      '카운트업',
+      '타이핑',
+      '마스크 리빌',
+    ],
+    keywords: ['layout & visual design', 'homepage effects', 'parallax', 'scroll reveal', 'sticky', 'magnetic button', 'marquee', 'hover lift'],
+    previewTheme: 'visual-motion',
+    accentColor: '#0EA5E9',
+    vibePrompt:
+      'IntersectionObserver와 CSS 트랜스폼을 활용해 홈페이지 비주얼 효과(스크롤 리빌, 스태거 등장, 패럴랙스, 스티키 섹션, 카드 호버 리프트, 마그네틱 버튼, 무한 마퀴 배너, 카운트업)를 60fps 성능으로 구현해줘.',
   },
 ];
