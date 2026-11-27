@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, RotateCcw, Search, Sparkles } from 'lucide-react';
 import { AddProjectModal } from './components/AddProjectModal';
 import { CategoryFilter } from './components/CategoryFilter';
+import { CountUpNumber } from './components/CountUpNumber';
 import { Header } from './components/Header';
 import { ProjectCard } from './components/ProjectCard';
 import { QuickPreviewModal } from './components/QuickPreviewModal';
+import { TypewriterText } from './components/TypewriterText';
 import {
   SHOWCASE_CATALOG,
   ShowcaseCategory,
@@ -157,10 +159,14 @@ export function App() {
                 3초 만에 찾고 바로 복사하는 디자인 시스템 허브
               </div>
               <h2 className="text-2xl font-extrabold tracking-tight text-[#191F28] dark:text-white sm:text-3xl">
-                {allProjects.length}개 쇼케이스 · {totalPatterns}개 UI/UX 패턴 통합 포털
+                <CountUpNumber target={allProjects.length} />개 쇼케이스 ·{' '}
+                <CountUpNumber target={totalPatterns} />개 UI/UX 패턴 통합 포털
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#4E5968] dark:text-[#9CA3AF] sm:text-base">
-                바이브코딩 중 필요한 컴포넌트나 인터랙션 패턴을 키워드로 즉시 검색하세요. 카드를 클릭하면 현재 화면에서 바로 미리보고, 프롬프트 버튼으로 AI 작업 지시문을 복사할 수 있습니다.
+              <p className="mt-2 min-h-[2.75rem] text-sm leading-relaxed text-[#4E5968] dark:text-[#9CA3AF] sm:text-base">
+                <TypewriterText
+                  text="바이브코딩 중 필요한 컴포넌트나 인터랙션 패턴을 키워드로 즉시 검색하세요. 카드를 클릭하면 현재 화면에서 바로 미리보고, 프롬프트 버튼으로 AI 작업 지시문을 복사할 수 있습니다."
+                  speedMs={35}
+                />
               </p>
             </div>
 
