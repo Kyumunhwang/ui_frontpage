@@ -30,6 +30,8 @@ const VALID_PREVIEW_THEMES: ReadonlySet<PreviewTheme> = new Set([
   'text-effect',
   'button',
   'visual-motion',
+  'auth',
+  'data-format',
 ]);
 
 /**

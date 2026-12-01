@@ -309,6 +309,23 @@ const MiniPreviewIllustration: React.FC<{ theme: PreviewTheme; accentColor: stri
           </div>
         </div>
       );
+    case 'data-format':
+      return (
+        <div className="flex h-full w-full flex-col justify-center gap-1.5 px-5">
+          <div className="rounded-xl border border-[#E5E8EB] bg-white p-2 shadow-sm dark:border-[#2F3542] dark:bg-[#232732]">
+            <div className="flex items-center justify-between rounded-md px-2 py-1 font-mono text-[9px] font-semibold text-[#191F28] dark:text-white">
+              <span>2026-11-26 09:21:29</span>
+              <span className="rounded bg-emerald-50 px-1 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-300">
+                PASS
+              </span>
+            </div>
+            <div className="mt-1 flex items-center justify-between rounded-md bg-[#FFF0F1] px-2 py-1 font-mono text-[9px] font-semibold text-[#F04452] dark:bg-rose-500/20 dark:text-rose-300">
+              <span>2026-02-30 · ORD-1</span>
+              <span>FAIL</span>
+            </div>
+          </div>
+        </div>
+      );
   }
 };
 

@@ -23,7 +23,8 @@ export type PreviewTheme =
   | 'text-effect'
   | 'button'
   | 'visual-motion'
-  | 'auth';
+  | 'auth'
+  | 'data-format';
 
 export interface ShowcaseProject {
   id: string;
@@ -612,5 +613,46 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     accentColor: '#0EA5E9',
     vibePrompt:
       'IntersectionObserver와 CSS 트랜스폼을 활용해 홈페이지 비주얼 효과(스크롤 리빌, 스태거 등장, 패럴랙스, 스티키 섹션, 카드 호버 리프트, 마그네틱 버튼, 무한 마퀴 배너, 카운트업)를 60fps 성능으로 구현해줘.',
+  },
+  {
+    id: 'data-format-check',
+    title: '데이터 형식 12가지 체크',
+    subtitle: 'Data Format Check & Validator',
+    description:
+      'DB 컬럼 정의서와 실데이터 불일치를 막는 12가지 데이터 형식(날짜·시간대·전화·이메일·금액·우편번호·ID·마스킹 등) 실시간 검증 및 순수 TS/JS 코드 라이브러리입니다.',
+    category: '데이터/커머스/리서치',
+    liveUrl: '/apps/data-format-check/',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_frontpage/tree/main/apps/data-format-check',
+    patterns: [
+      '날짜 · 시간',
+      '날짜 (달력)',
+      '시간대 (UTC·KST)',
+      '전화번호',
+      '이메일',
+      '금액 (KRW)',
+      '단위 표기',
+      '우편번호',
+      'ID · 코드',
+      '상태값 (Y/N)',
+      '마스킹',
+      '글자 수 · 공백',
+    ],
+    keywords: [
+      'data format',
+      'validation',
+      'regex',
+      'datetime',
+      'timezone',
+      'masking',
+      'postal code',
+      'currency',
+      'boolean',
+      '데이터 검증',
+      '컬럼 정의서',
+    ],
+    previewTheme: 'data-format',
+    accentColor: '#3182F6',
+    vibePrompt:
+      'React + TypeScript + Tailwind CSS로 Toss 스타일(#3182F6 액센트, #FFF0F1/#F04452 오류 행 하이라이트)의 데이터 형식 12가지 인터랙티브 검증기 및 순수 TS/JS 유틸리티 코드 스니펫 라이브러리를 구현해줘.',
   },
 ];
