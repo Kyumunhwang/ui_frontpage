@@ -289,6 +289,26 @@ const MiniPreviewIllustration: React.FC<{ theme: PreviewTheme; accentColor: stri
           </span>
         </div>
       );
+    case 'auth':
+      return (
+        <div className="flex h-full w-full items-center justify-center gap-2.5 px-4">
+          <div className="flex w-32 flex-col gap-1.5 rounded-xl border border-[#E5E8EB] bg-white p-2.5 shadow-sm dark:border-[#2F3542] dark:bg-[#232732]">
+            <div className="h-2 w-16 rounded-full bg-[#3182F6]/25" />
+            <div className="h-2 w-20 rounded-full bg-[#E5E8EB] dark:bg-[#374151]" />
+            <div className="mt-0.5 rounded-full bg-[#3182F6] py-0.5 text-center text-[8px] font-bold text-white">
+              로그인
+            </div>
+          </div>
+          <div className="flex flex-col items-center gap-1 rounded-xl border border-[#E5E8EB] bg-white px-2.5 py-2 shadow-sm dark:border-[#2F3542] dark:bg-[#232732]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#E8F3FF] text-[10px] font-bold text-[#3182F6] dark:bg-[#3182F6]/20">
+              2FA
+            </span>
+            <span className="text-[8px] font-semibold text-[#4E5968] dark:text-[#D1D5DB]">
+              OTP · PIN
+            </span>
+          </div>
+        </div>
+      );
   }
 };
 

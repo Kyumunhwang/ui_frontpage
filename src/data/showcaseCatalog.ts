@@ -22,7 +22,8 @@ export type PreviewTheme =
   | 'number-graphics'
   | 'text-effect'
   | 'button'
-  | 'visual-motion';
+  | 'visual-motion'
+  | 'auth';
 
 export interface ShowcaseProject {
   id: string;
@@ -242,6 +243,48 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     accentColor: '#3182F6',
     vibePrompt:
       '실시간 자동완성, 최근 검색어 삭제, 급상승 인기 검색어, 다중 필터 칩, 정렬 드롭다운, 매칭 키워드 하이라이트, 검색 범위 탭이 포함된 고도화된 검색 UI를 React로 구현해줘.',
+  },
+  {
+    id: 'ui-login-authentication',
+    title: '인증 방식 12가지',
+    subtitle: 'Login & Authentication 12 Patterns',
+    description:
+      '아이디·비밀번호, 소셜, SSO, 생체 인증, PIN, OTP, 문자·이메일·본인인증, 2FA, 세션·토큰, 비밀번호 찾기까지 실무 인증 12종과 예외 시뮬레이션을 제공합니다.',
+    category: '내비게이션/화면',
+    liveUrl: '/apps/ui-login-authentication/',
+    externalUrl: 'https://ui-login-authentication.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui-login-authentication',
+    patterns: [
+      '아이디·비밀번호',
+      '소셜 로그인',
+      'SSO',
+      '생체 인증',
+      '간편 비밀번호',
+      'OTP',
+      '문자 인증',
+      '이메일 인증',
+      '본인 인증',
+      '2단계 인증',
+      '세션·토큰',
+      '비밀번호 찾기',
+    ],
+    keywords: [
+      'login',
+      'authentication',
+      'oauth',
+      'sso',
+      'biometric',
+      'pin',
+      'otp',
+      'sms',
+      '2fa',
+      'session',
+      'password reset',
+    ],
+    previewTheme: 'auth',
+    accentColor: '#3182F6',
+    vibePrompt:
+      'React + Tailwind CSS로 로그인·계정 확인 인증 방식 12가지(아이디·비밀번호, 소셜, SSO, 생체, PIN, OTP, 문자, 이메일, 본인인증, 2FA, 세션·토큰, 비밀번호 재설정) 인터랙티브 쇼케이스와 예외 케이스 시뮬레이터, 복사용 스니펫을 구현해줘.',
   },
   {
     id: 'ui-layout-name',
