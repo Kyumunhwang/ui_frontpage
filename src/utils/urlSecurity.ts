@@ -58,6 +58,27 @@ export function sanitizeHttpUrl(rawUrl: string, fallback = ''): string {
   return isSafeHttpUrl(trimmed) ? trimmed : fallback;
 }
 
+/**
+ * Validates whether a URL is either a safe http/https URL or a safe same-origin
+ * sub-app relative path under /apps/ (blocking protocol-relative // and traversal ..).
+ */
+export function isSafeAppUrl(rawUrl: string): boolean {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return false;
+  if (trimmed.startsWith('/apps/') && !trimmed.includes('..') && !trimmed.startsWith('//')) {
+    return /^\/apps\/[a-zA-Z0-9/_-]*$/.test(trimmed);
+  }
+  return isSafeHttpUrl(trimmed);
+}
+
+/**
+ * Returns the trimmed URL if it passes http/https or safe /apps/ sub-path validation.
+ */
+export function sanitizeAppUrl(rawUrl: string, fallback = ''): string {
+  const trimmed = rawUrl.trim();
+  return isSafeAppUrl(trimmed) ? trimmed : fallback;
+}
+
 function sanitizeStringArray(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return value

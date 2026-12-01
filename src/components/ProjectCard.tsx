@@ -1,7 +1,7 @@
 import React from 'react';
-import { Copy, ExternalLink, Eye, Github, Sparkles } from 'lucide-react';
+import { Copy, ExternalLink, Eye, Sparkles } from 'lucide-react';
 import { PreviewTheme, ShowcaseProject } from '../data/showcaseCatalog';
-import { sanitizeHttpUrl } from '../utils/urlSecurity';
+import { sanitizeAppUrl } from '../utils/urlSecurity';
 
 interface ProjectCardProps {
   project: ShowcaseProject;
@@ -300,8 +300,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   onTagClick,
 }) => {
   const normalizedQuery = searchQuery.trim().toLowerCase();
-  const safeLiveUrl = sanitizeHttpUrl(project.liveUrl);
-  const safeGithubUrl = sanitizeHttpUrl(project.githubUrl);
+  const safeLiveUrl = sanitizeAppUrl(project.liveUrl);
   const opensInNewTab = Boolean(project.embedBlocked) && Boolean(safeLiveUrl);
 
   const previewClassName =
@@ -438,19 +437,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             <Copy className="h-3.5 w-3.5" />
             프롬프트
           </button>
-
-          {safeGithubUrl && (
-            <a
-              href={safeGithubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} GitHub 저장소 열기`}
-              title="GitHub 저장소"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E5E8EB] bg-white text-[#4E5968] transition-colors hover:bg-[#F2F4F6] hover:text-[#191F28] dark:border-[#2C323D] dark:bg-[#1E222B] dark:text-[#D1D5DB] dark:hover:bg-[#262B35] dark:hover:text-white"
-            >
-              <Github className="h-3.5 w-3.5" />
-            </a>
-          )}
         </div>
       </div>
     </article>

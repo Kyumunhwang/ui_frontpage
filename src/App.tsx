@@ -249,7 +249,7 @@ export function App() {
       {/* Footer */}
       <footer className="mt-12 border-t border-[#E5E8EB] bg-white py-6 text-center text-xs text-[#8B95A1] dark:border-[#262B35] dark:bg-[#15181E]">
         <p>
-          UI/UX Vibe Coding Hub · Built with React, TypeScript &amp; Tailwind CSS · Hosted on Render Static Site
+          UI/UX Vibe Coding Hub · {allProjects.length} Apps ({totalPatterns} Patterns) · Unified Render Static Site
         </p>
       </footer>
 

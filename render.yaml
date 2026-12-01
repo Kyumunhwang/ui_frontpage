@@ -2,7 +2,7 @@ services:
   - type: web
     name: ui-vibe-coding-hub
     runtime: static
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     staticPublishPath: dist
     routes:
       - type: rewrite

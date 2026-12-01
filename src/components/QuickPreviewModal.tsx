@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, ExternalLink, Github, Monitor, Smartphone, Tablet, X } from 'lucide-react';
+import { AlertCircle, ExternalLink, Monitor, Smartphone, Tablet, X } from 'lucide-react';
 import { ShowcaseProject } from '../data/showcaseCatalog';
-import { sanitizeHttpUrl } from '../utils/urlSecurity';
+import { sanitizeAppUrl } from '../utils/urlSecurity';
 
 interface QuickPreviewModalProps {
   project: ShowcaseProject | null;
@@ -28,8 +28,8 @@ export const QuickPreviewModal: React.FC<QuickPreviewModalProps> = ({ project, o
 
   if (!project) return null;
 
-  const safeLiveUrl = sanitizeHttpUrl(project.liveUrl);
-  const safeGithubUrl = sanitizeHttpUrl(project.githubUrl);
+  const safeLiveUrl = sanitizeAppUrl(project.liveUrl);
+  const isIntegratedSubApp = safeLiveUrl.startsWith('/apps/');
 
   const viewportWidthClass =
     viewport === 'mobile'
@@ -103,17 +103,6 @@ export const QuickPreviewModal: React.FC<QuickPreviewModalProps> = ({ project, o
 
           {/* Right Actions */}
           <div className="flex items-center gap-2">
-            {safeGithubUrl && (
-              <a
-                href={safeGithubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E8EB] px-3 py-1.5 text-xs font-semibold text-[#4E5968] hover:bg-[#F2F4F6] dark:border-[#2C323D] dark:text-[#D1D5DB] dark:hover:bg-[#232732]"
-              >
-                <Github className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">GitHub</span>
-              </a>
-            )}
             {safeLiveUrl && (
               <a
                 href={safeLiveUrl}
@@ -141,7 +130,9 @@ export const QuickPreviewModal: React.FC<QuickPreviewModalProps> = ({ project, o
           <div className="flex items-center gap-1.5">
             <AlertCircle className="h-3.5 w-3.5 shrink-0 text-[#3182F6]" />
             <span>
-              보안 헤더(X-Frame-Options)가 설정된 사이트는 임베드 미리보기가 제한될 수 있습니다. 화면이 보이지 않으면 우측 상단 <strong>새 탭에서 열기</strong>를 클릭하세요.
+              {isIntegratedSubApp
+                ? '동일 도메인 통합 서브앱으로 연결되어 있어 퀵 프리뷰 및 반응형 뷰포트 전환이 바로 동작합니다.'
+                : '보안 헤더(X-Frame-Options)가 설정된 사이트는 임베드 미리보기가 제한될 수 있습니다. 화면이 보이지 않으면 우측 상단 새 탭에서 열기를 클릭하세요.'}
             </span>
           </div>
         </div>

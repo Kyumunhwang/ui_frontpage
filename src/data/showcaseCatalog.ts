@@ -31,6 +31,7 @@ export interface ShowcaseProject {
   description: string;
   category: ShowcaseCategory;
   liveUrl: string;
+  externalUrl?: string;
   githubUrl: string;
   patterns: string[];
   keywords: string[];
@@ -57,7 +58,8 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '사용자 행동에 즉각 반응하는 토스트, 스낵바, 배너, 모달, 바텀시트 등 9가지 피드백 인터랙션 모음입니다.',
     category: '피드백/알림',
-    liveUrl: 'https://ui-announce-feedback.onrender.com',
+    liveUrl: '/apps/ui-announce-feedback/',
+    externalUrl: 'https://ui-announce-feedback.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_annouce_feedback',
     patterns: [
       '토스트 알림',
@@ -77,15 +79,45 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
       'React + Tailwind CSS로 Toss 스타일의 피드백 & 알림 UI(토스트 알림, 스낵바, 상단 배너, 확인 모달, 바텀 시트, 인라인 에러, 툴팁, 코치마크, 배지)를 구현해줘. #3182F6 액센트와 부드러운 진입/퇴장 애니메이션, 접근성(aria-live)을 포함해.',
   },
   {
+    id: 'ui-feedback-alerts-12',
+    title: '피드백 & 알림 12종 마스터',
+    subtitle: 'Feedback & Alerts 12 Patterns',
+    description:
+      '토스트·스낵바·모달·다이얼로그·바텀시트·알림 점·프로그레스 바·스켈레톤까지 실무 핵심 피드백 12종을 한 곳에 모았습니다.',
+    category: '피드백/알림',
+    liveUrl: '/apps/ui-feedback-alerts-12/',
+    externalUrl: 'https://ui-feedback-alerts-12.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_feedback_alerts_12',
+    patterns: [
+      '토스트',
+      '스낵바',
+      '모달',
+      '다이얼로그',
+      '바텀시트',
+      '툴팁',
+      '뱃지',
+      '알림 점',
+      '배너',
+      '인라인 오류',
+      '프로그레스 바',
+      '스켈레톤',
+    ],
+    keywords: ['feedback', 'alerts', '12', 'dialog', 'dot indicator', 'progress bar', 'skeleton', 'toast', 'modal'],
+    previewTheme: 'feedback',
+    accentColor: '#2563EB',
+    vibePrompt:
+      'React + Tailwind CSS로 12가지 피드백·알림 UI(토스트, 스낵바, 모달, 다이얼로그, 바텀시트, 툴팁, 뱃지, 알림 점, 배너, 인라인 오류, 프로그레스 바, 스켈레톤)를 모바일 목업 프레임과 함께 인터랙티브하게 구현해줘.',
+  },
+  {
     id: 'ui-popup-and-modal',
     title: '오버레이 비교 패턴',
     subtitle: 'Popup vs Modal & Overlay Lab',
     description:
       '실무에서 가장 헷갈리는 팝업 vs 모달, 토스트 vs 스낵바, 바텀시트 vs 드로어 등 9쌍의 오버레이를 나란히 비교합니다.',
     category: '피드백/알림',
-    liveUrl: 'https://ui-popup-and-modal.onrender.com',
+    liveUrl: '/apps/ui-popup-and-modal/',
+    externalUrl: 'https://ui-popup-and-modal.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_popup_and_modal',
-    embedBlocked: true,
     patterns: [
       '팝업 vs 모달',
       '토스트 vs 스낵바',
@@ -110,9 +142,9 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '첫 진입, 검색 결과 없음, 오프라인, 권한 필요 등 9가지 빈 상태(Empty State)에서 이탈을 막는 UX 패턴입니다.',
     category: '피드백/알림',
-    liveUrl: 'https://empty-states-showcase.onrender.com',
+    liveUrl: '/apps/ui-empty-screen/',
+    externalUrl: 'https://empty-states-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_empty_screen',
-    embedBlocked: true,
     patterns: [
       '첫 사용',
       '검색 결과 없음',
@@ -137,7 +169,8 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '하단 탭바, 상단 탭, 드로어, 브레드크럼, 고정 헤더, 무한 스크롤 등 화면 이동을 책임지는 9가지 핵심 내비게이션입니다.',
     category: '내비게이션/화면',
-    liveUrl: 'https://ui-web-screen.onrender.com',
+    liveUrl: '/apps/ui-web-screen/',
+    externalUrl: 'https://ui-web-screen.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_web_screen',
     patterns: [
       '하단 탭바',
@@ -163,7 +196,8 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '햄버거, 케밥, 미트볼, 와플, 벤토, 도너, 핫도그, 캔디박스, FAB까지 9가지 메뉴 트리거의 명칭과 동작을 정리했습니다.',
     category: '내비게이션/화면',
-    liveUrl: 'https://ui-menu-button-showcase.onrender.com',
+    liveUrl: '/apps/ui-menu-button/',
+    externalUrl: 'https://ui-menu-button-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_menu_button',
     patterns: [
       '햄버거 메뉴',
@@ -189,9 +223,9 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '검색창, 자동완성, 최근/인기 검색어, 다중 필터, 정렬, 키워드 하이라이트 등 탐색 전환율을 높이는 9가지 검색 패턴입니다.',
     category: '내비게이션/화면',
-    liveUrl: 'https://ui-search-name-showcase.onrender.com',
+    liveUrl: '/apps/ui-search-name/',
+    externalUrl: 'https://ui-search-name-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_search_name',
-    embedBlocked: true,
     patterns: [
       '검색창',
       '자동완성',
@@ -216,9 +250,9 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '히어로 섹션, 벤토 그리드, 스플릿 스크린, 대시보드, 매거진, Z패턴 등 9가지 검증된 페이지 골격 아키텍처입니다.',
     category: '레이아웃/스타일',
-    liveUrl: 'https://ui-layout-showcase.onrender.com',
+    liveUrl: '/apps/ui-layout-name/',
+    externalUrl: 'https://ui-layout-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_layout_name',
-    embedBlocked: true,
     patterns: [
       '히어로',
       '벤토 그리드',
@@ -243,9 +277,9 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '넉넉한 여백, 둥근 모서리, 큰 타이포그래피, 단일 포인트 컬러, 옅은 그림자, 다크 모드 등 현대적 심미성 9원칙입니다.',
     category: '레이아웃/스타일',
-    liveUrl: 'https://ui-modern-showcase.onrender.com',
+    liveUrl: '/apps/ui-modern/',
+    externalUrl: 'https://ui-modern-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_Modern_Lab',
-    embedBlocked: true,
     patterns: [
       '넉넉한 여백',
       '둥근 모서리',
@@ -270,9 +304,9 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '인라인 달력, 팝오버, 바텀시트, 월 그리드, 휠 피커, 시간 슬롯, 범위 선택 등 9가지 날짜/시간 입력 UI를 제공합니다.',
     category: '데이터/커머스/리서치',
-    liveUrl: 'https://ui-calendar-showcase.onrender.com',
+    liveUrl: '/apps/ui-calendar/',
+    externalUrl: 'https://ui-calendar-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/calendar_name',
-    embedBlocked: true,
     patterns: [
       '인라인 달력',
       '팝오버 달력',
@@ -297,7 +331,8 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '막대, 선, 도넛, 스파크라인, 게이지, 진행 링, 히트맵, KPI 카드, 누적 막대 등 9가지 금융·비즈니스 차트 패턴입니다.',
     category: '데이터/커머스/리서치',
-    liveUrl: 'https://toss-chart-patterns.onrender.com',
+    liveUrl: '/apps/ui-graph-name/',
+    externalUrl: 'https://toss-chart-patterns.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/graph_name',
     patterns: [
       '막대 그래프',
@@ -323,7 +358,8 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '리스트, 그리드, 카드, 캐러셀, 비교 테이블, 배송 타임라인, 아코디언 FAQ, 무한 스크롤, 메이슨리 9가지 커머스 뷰입니다.',
     category: '데이터/커머스/리서치',
-    liveUrl: 'https://commerce-ui-showcase.onrender.com',
+    liveUrl: '/apps/ui-shop-app/',
+    externalUrl: 'https://commerce-ui-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_shopping_app',
     patterns: [
       '리스트',
@@ -349,9 +385,9 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '사용자 인터뷰, 사용성 테스트, A/B 테스트, 카드 소팅, 트리 테스트, 설문, 히트맵, 퍼널, 다이어리 스터디 9가지 도구입니다.',
     category: '데이터/커머스/리서치',
-    liveUrl: 'https://ux-research-showcase.onrender.com',
+    liveUrl: '/apps/ui-research/',
+    externalUrl: 'https://ux-research-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_Research',
-    embedBlocked: true,
     patterns: [
       '사용자 인터뷰',
       '사용성 테스트',
@@ -376,9 +412,9 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '스플래시, 온보딩 슬라이드, 권한 요청, 코치마크, 간편 로그인, 약관 동의, 프로필 설정 등 첫 사용자 경험을 설계하는 9가지 패턴입니다.',
     category: '내비게이션/화면',
-    liveUrl: 'https://ftue-onboarding-showcase.onrender.com',
+    liveUrl: '/apps/ui-first-time-user-experience/',
+    externalUrl: 'https://ftue-onboarding-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_first-time_user_experience',
-    embedBlocked: true,
     patterns: [
       '스플래시',
       '온보딩',
@@ -403,7 +439,8 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '1단계 암시적 피드백부터 5단계 완전 차단까지, 사용자 흐름 방해 수준(Interruption Level)에 맞춘 9가지 알림 컴포넌트 가이드입니다.',
     category: '피드백/알림',
-    liveUrl: 'https://ui-alarm-feedback-showcase.onrender.com',
+    liveUrl: '/apps/ui-interruption-level/',
+    externalUrl: 'https://ui-alarm-feedback-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_interruption_level',
     patterns: [
       '토스트',
@@ -429,7 +466,8 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '숫자의 흐름과 비율을 직관적으로 전달하는 막대, 선, 도넛, 스파크라인, 게이지, 진행 링, 히트맵, KPI 카드, 누적 막대 9종 라이브러리입니다.',
     category: '데이터/커머스/리서치',
-    liveUrl: 'https://number-graphics-library.onrender.com',
+    liveUrl: '/apps/ui-number-graphics/',
+    externalUrl: 'https://number-graphics-library.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_Data_Visualization_and_Number_Graphics',
     patterns: [
       '막대 그래프',
@@ -455,7 +493,8 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '타이핑, 페이드 업, 글자 순차 등장, 카운트 업, 스크램블, 마스크 리빌, 하이라이트, 단어 교체, 블러 인 등 9가지 텍스트 애니메이션입니다.',
     category: '레이아웃/스타일',
-    liveUrl: 'https://ui-text-effect.onrender.com',
+    liveUrl: '/apps/ui-text-effect/',
+    externalUrl: 'https://ui-text-effect.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_text_effect',
     patterns: [
       '타이핑',
@@ -481,7 +520,8 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '기본, 호버, 눌림, 포커스, 비활성, 로딩, 성공, 오류, 선택됨까지 버튼이 가질 수 있는 9가지 모든 상태 피드백을 정리했습니다.',
     category: '피드백/알림',
-    liveUrl: 'https://ui-button-states-showcase.onrender.com',
+    liveUrl: '/apps/ui-button/',
+    externalUrl: 'https://ui-button-states-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_button',
     patterns: [
       '기본',
@@ -507,7 +547,8 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     description:
       '페이드 인, 슬라이드 업, 스태거, 패럴랙스, 스크롤 리빌, 스티키, 마그네틱 버튼, 마퀴 등 홈페이지를 돋보이게 하는 12가지 비주얼 효과입니다.',
     category: '레이아웃/스타일',
-    liveUrl: 'https://homepage-effects-showcase.onrender.com',
+    liveUrl: '/apps/ui-layout-visual-design/',
+    externalUrl: 'https://homepage-effects-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_layout_and_visual_design',
     patterns: [
       '페이드 인',
