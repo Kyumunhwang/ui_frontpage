@@ -326,6 +326,25 @@ const MiniPreviewIllustration: React.FC<{ theme: PreviewTheme; accentColor: stri
           </div>
         </div>
       );
+    case 'perf-test':
+      return (
+        <div className="flex h-full w-full items-center justify-center gap-2 px-4">
+          <div className="flex flex-col rounded-xl border border-[#E5E8EB] bg-white px-3 py-2 shadow-sm dark:border-[#2F3542] dark:bg-[#232732]">
+            <span className="text-[9px] font-semibold text-[#8B95A1]">응답 · TPS</span>
+            <span className="text-xs font-extrabold tabular-nums text-[#3182F6]">
+              0.6초 · 1,200
+            </span>
+          </div>
+          <div className="flex flex-col items-center gap-1 rounded-xl border border-[#E5E8EB] bg-white px-2.5 py-2 shadow-sm dark:border-[#2F3542] dark:bg-[#232732]">
+            <span className="rounded bg-[#FFF0F1] px-1.5 py-0.5 text-[9px] font-bold text-[#F04452] dark:bg-rose-500/20 dark:text-rose-300">
+              병목 · 임계점
+            </span>
+            <span className="text-[8px] font-semibold text-[#4E5968] dark:text-[#D1D5DB]">
+              에러율 0.2%
+            </span>
+          </div>
+        </div>
+      );
   }
 };
 

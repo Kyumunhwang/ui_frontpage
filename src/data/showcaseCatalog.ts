@@ -24,7 +24,8 @@ export type PreviewTheme =
   | 'button'
   | 'visual-motion'
   | 'auth'
-  | 'data-format';
+  | 'data-format'
+  | 'perf-test';
 
 export interface ShowcaseProject {
   id: string;
@@ -746,5 +747,51 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     accentColor: '#3182F6',
     vibePrompt:
       'React + TypeScript + Tailwind CSS로 Toss 스타일(#3182F6 블루 액센트, #F2F4F6 배경, 화이트 카드)의 화면 구성 용어 12가지(카드, 리스트, 그리드 뷰, 아코디언, 디바이더, 섹션 헤더, 스티키 헤더, 딤, 오버레이, 풀스크린, 스플래시, 온보딩) 인터랙티브 쇼케이스 & 복사용 코드 스니펫 라이브러리를 구현해줘.',
+  },
+  {
+    id: 'ui-performance-test',
+    title: '성능 테스트 용어 12가지',
+    subtitle: 'Performance Test & APM',
+    description:
+      '응답 시간, TPS, 동시 접속자, 처리량, 부하/스트레스/스파이크/내구성 테스트, 병목, 임계점, 에러율, 리소스 사용률까지 12가지 APM·성능 테스트 지표를 순수 React + SVG로 시뮬레이션하고 복사합니다.',
+    category: '데이터/커머스/리서치',
+    liveUrl: '/apps/ui-performance-test/',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_frontpage/tree/main/apps/ui-performance-test',
+    patterns: [
+      '응답 시간 (Response Time)',
+      'TPS',
+      '동시 접속자',
+      '처리량 (Throughput)',
+      '부하 테스트 (Load Test)',
+      '스트레스 테스트 (Stress Test)',
+      '스파이크 테스트 (Spike Test)',
+      '내구성 테스트 (Soak Test)',
+      '병목 (Bottleneck)',
+      '임계점 (Breaking Point)',
+      '에러율 (Error Rate)',
+      '리소스 사용률',
+    ],
+    keywords: [
+      'performance test',
+      'apm',
+      'load test',
+      'stress test',
+      'spike test',
+      'soak test',
+      'tps',
+      'throughput',
+      'response time',
+      'concurrent users',
+      'bottleneck',
+      'breaking point',
+      'error rate',
+      'resource utilization',
+      '성능 테스트',
+      '부하 테스트',
+    ],
+    previewTheme: 'perf-test',
+    accentColor: '#3182F6',
+    vibePrompt:
+      'React + TypeScript + Tailwind CSS로 Toss 스타일(#3182F6 블루, #F04452 경고 레드, #F2F4F6 배경)의 성능 테스트 용어 12가지 인터랙티브 APM 쇼케이스 & 순수 SVG 코드 스니펫 라이브러리를 구현해줘.',
   },
 ];
