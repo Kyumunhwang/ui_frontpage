@@ -26,7 +26,8 @@ export type PreviewTheme =
   | 'auth'
   | 'data-format'
   | 'perf-test'
-  | 'test-metrics';
+  | 'test-metrics'
+  | 'loading-states';
 
 export interface ShowcaseProject {
   id: string;
@@ -841,5 +842,54 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     accentColor: '#3182F6',
     vibePrompt:
       '외부 차트 라이브러리 없이 순수 React + SVG + Tailwind CSS로 분모 기준을 정확히 표기하는 QA 테스트 보고서용 12가지 핵심 지표 카드와 실시간 분자/분모 계산기를 구현해줘.',
+  },
+  {
+    id: 'ui-loading-states',
+    title: '로딩 표시 12가지, QA는 이걸 봐요',
+    subtitle: 'Loading States & QA Checks',
+    description:
+      '스피너, 스켈레톤, 진행 바, 무한 스크롤, 버튼 연타 방지, 스플래시, 업로드 취소, 입력 중 TTL, 점진적 이미지, 낙관적 롤백까지 12가지 로딩 UI를 Slow 3G와 실패 주입으로 직접 QA 검증하고 코드를 복사합니다.',
+    category: '피드백/알림',
+    liveUrl: '/apps/ui-loading-states/',
+    externalUrl: 'https://ui-loading-states-qa-12.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_loading_states',
+    patterns: [
+      '스피너 (Spinner)',
+      '스켈레톤 (Skeleton)',
+      '진행 바 (Progress Bar)',
+      '무한 진행 바 (Indeterminate Bar)',
+      '당겨서 새로고침 (Pull to Refresh)',
+      '무한 스크롤 (Infinite Scroll)',
+      '버튼 로딩 (Button Loading)',
+      '스플래시 (Splash Screen)',
+      '업로드 진행률 (Upload Progress)',
+      '입력 중 표시 (Typing Indicator)',
+      '점진적 이미지 (Progressive Image)',
+      '낙관적 업데이트 (Optimistic UI)',
+    ],
+    keywords: [
+      'loading',
+      'spinner',
+      'skeleton',
+      'progress bar',
+      'indeterminate bar',
+      'pull to refresh',
+      'infinite scroll',
+      'button loading',
+      'splash screen',
+      'upload progress',
+      'typing indicator',
+      'progressive image',
+      'optimistic ui',
+      'qa',
+      '로딩',
+      '스켈레톤',
+      '연타 방지',
+      '롤백',
+    ],
+    previewTheme: 'loading-states',
+    accentColor: '#3182F6',
+    vibePrompt:
+      '외부 UI 라이브러리 없이 순수 React Hooks + Tailwind CSS로 Slow 3G 지연, 실패 주입, 연타 방지, 타임아웃, 취소, 롤백을 시뮬레이션하는 12가지 로딩 UI & QA 체크리스트 쇼케이스를 구현해줘.',
   },
 ];

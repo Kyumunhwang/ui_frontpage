@@ -364,6 +364,28 @@ const MiniPreviewIllustration: React.FC<{ theme: PreviewTheme; accentColor: stri
           </div>
         </div>
       );
+    case 'loading-states':
+      return (
+        <div className="flex h-full w-full items-center justify-center gap-2.5 px-4">
+          <div className="flex flex-col items-center gap-1 rounded-xl border border-[#E5E8EB] bg-white px-3 py-2 shadow-sm dark:border-[#2F3542] dark:bg-[#232732]">
+            <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#E5E8EB] border-t-[#3182F6]" />
+            <span className="text-[8px] font-bold text-[#4E5968] dark:text-[#D1D5DB]">
+              실패해도 도나?
+            </span>
+          </div>
+          <div className="flex flex-col gap-1.5 rounded-xl border border-[#E5E8EB] bg-white px-3 py-2 shadow-sm dark:border-[#2F3542] dark:bg-[#232732]">
+            <div className="flex items-center gap-1.5">
+              <span className="rounded-full bg-[#3182F6] px-2 py-0.5 text-[8px] font-bold text-white">
+                결제 중
+              </span>
+              <span className="text-[8px] font-semibold text-[#3182F6]">연타 1번만</span>
+            </div>
+            <div className="h-1.5 w-20 overflow-hidden rounded-full bg-[#F2F4F6] dark:bg-[#374151]">
+              <div className="h-full w-[70%] rounded-full bg-[#3182F6]" />
+            </div>
+          </div>
+        </div>
+      );
   }
 };
 

@@ -32,6 +32,7 @@ const VALID_PREVIEW_THEMES: ReadonlySet<PreviewTheme> = new Set([
   'visual-motion',
   'auth',
   'data-format',
+  'loading-states',
 ]);
 
 /**

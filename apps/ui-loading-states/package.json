@@ -1,0 +1,27 @@
+{
+  "name": "ui-loading-states",
+  "private": true,
+  "version": "1.0.0",
+  "description": "로딩 표시 12가지, QA는 이걸 봐요 (Loading States & QA Checks) - 인터랙티브 쇼케이스 & 코드 스니펫 라이브러리",
+  "type": "module",
+  "scripts": {
+    "dev:loading-qa-12": "vite --port 3031 --strictPort",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview --port 3031"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3"
+  }
+}
