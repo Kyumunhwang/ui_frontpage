@@ -8,6 +8,9 @@ const VALID_CATEGORIES: ReadonlySet<ShowcaseCategory> = new Set([
   '피드백/알림',
   '내비게이션/화면',
   '레이아웃/스타일',
+  '모션 & 모바일',
+  '인증 & 보안',
+  '데이터 & QA',
   '데이터/커머스/리서치',
 ]);
 

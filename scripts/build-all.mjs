@@ -11,6 +11,7 @@ const distDir = path.join(rootDir, 'dist');
 
 const args = new Set(process.argv.slice(2));
 const appsOnly = args.has('--apps-only');
+const resume = args.has('--resume');
 
 const childEnv = {
   ...process.env,
@@ -124,6 +125,19 @@ function buildSubApps() {
       continue;
     }
 
+    const outDir = path.join(distAppsDir, slug);
+    const baseHref = `/apps/${slug}/`;
+    const builtIndex = path.join(outDir, 'index.html');
+
+    if (
+      resume &&
+      fs.existsSync(builtIndex) &&
+      fs.readFileSync(builtIndex, 'utf8').includes('vibe-hub-back-pill')
+    ) {
+      console.log(`⏭ Skipping ${slug} (already built and injected).`);
+      continue;
+    }
+
     console.log(`\n--- (${i + 1}/${slugs.length}) ${slug} ---`);
 
     const nodeModulesPath = path.join(appPath, 'node_modules');
@@ -131,15 +145,11 @@ function buildSubApps() {
       run('npm install --include=dev --no-audit --no-fund', appPath);
     }
 
-    const outDir = path.join(distAppsDir, slug);
-    const baseHref = `/apps/${slug}/`;
-
     run(
       `npx vite build --base=${baseHref} --outDir "${outDir}" --emptyOutDir`,
       appPath
     );
 
-    const builtIndex = path.join(outDir, 'index.html');
     if (!fs.existsSync(builtIndex)) {
       throw new Error(`Build verification failed: ${builtIndex} does not exist.`);
     }

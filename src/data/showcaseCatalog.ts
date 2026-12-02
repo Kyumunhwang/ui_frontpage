@@ -2,6 +2,9 @@ export type ShowcaseCategory =
   | '피드백/알림'
   | '내비게이션/화면'
   | '레이아웃/스타일'
+  | '모션 & 모바일'
+  | '인증 & 보안'
+  | '데이터 & QA'
   | '데이터/커머스/리서치';
 
 export type PreviewTheme =
@@ -52,8 +55,53 @@ export const SHOWCASE_CATEGORIES: Array<{ id: '전체' | ShowcaseCategory; label
   { id: '피드백/알림', label: '피드백/알림' },
   { id: '내비게이션/화면', label: '내비게이션/화면' },
   { id: '레이아웃/스타일', label: '레이아웃/스타일' },
+  { id: '모션 & 모바일', label: '모션 & 모바일' },
+  { id: '인증 & 보안', label: '인증 & 보안' },
+  { id: '데이터 & QA', label: '데이터 & QA' },
   { id: '데이터/커머스/리서치', label: '데이터/커머스/리서치' },
 ];
+
+export const MASTER_UI_100_PROJECT: ShowcaseProject = {
+  id: 'ui-names-100-showcase',
+  title: 'UI 이름 100개 한눈에 보기',
+  subtitle: 'UI Name 100 Showcase & Vibe Coding Kit',
+  description:
+    '버튼·선택·입력·가입(01~30), 레이아웃·이동·알림(31~65), 모션·전환·제스처·패턴·스타일(66~100)까지 100가지 핵심 UI 이름과 복사용 코드, 문장 조합기를 한곳에 모았습니다.',
+  category: '레이아웃/스타일',
+  liveUrl: '/apps/ui-names-100-showcase/',
+  externalUrl: 'https://ui-names-100-showcase.onrender.com',
+  githubUrl: 'https://github.com/Kyumunhwang/ui_100',
+  patterns: [
+    '버튼', '고스트 버튼', '아이콘 버튼', '플로팅 버튼', '플로팅 vs 하단 고정', '세그먼트 컨트롤', '칩',
+    '토글 vs 체크박스', '라디오 vs 체크박스', '드롭다운 vs 피커', '슬라이더', '범위 슬라이더', '수량 스테퍼', '별점', '캘린더',
+    '텍스트 필드', '플로팅 라벨', '플레이스홀더', '텍스트 영역', '검색창', '자동완성', '인증번호 입력', '파일 드롭존', '헬퍼 텍스트', '오류 메시지', '글자 수 카운터', '태그 입력',
+    '약관 동의', '간편 로그인', '단계 표시',
+    '히어로', '헤더', '푸터', '사이드바', '카드', '그리드', '벤토 그리드', '리스트', '테이블', '아코디언', '캐러셀', '아바타', '배지', '빈 화면',
+    '상단 탭', '하단 탭 바', '햄버거', '베지 버거', '도너', '케밥', '미트볼', '벤토 메뉴', '브레드크럼', '페이지네이션', '페이징 vs 무한 스크롤', '맨 위로 버튼',
+    '팝업 vs 모달', '알럿 vs 컨펌', '바텀시트 vs 드로어', '토스트 vs 스낵바', '툴팁 vs 팝오버', '배너', '스켈레톤', '스피너', '프로그레스 바',
+    '스플래시', '타이핑', '스크램블', '카운트 업', '마스크 리빌', '페이드 인', '슬라이드 인', '스크롤 리빌', '패럴랙스', '마퀴', '호버 효과', '리플', '마이크로 인터랙션', '스태거', '쉬머',
+    '푸시', '공유 요소', '당겨서 새로고침', '스와이프', '길게 누르기', '드래그 앤 드롭', '핀치 줌', '스냅 스크롤',
+    '온보딩', '코치 마크', '앵커링', '가격표', '소셜 프루프', '카운트다운', '스티키 헤더',
+    '다크 모드', '글래스모피즘', '뉴모피즘', '그라데이션', '그림자',
+  ],
+  keywords: [
+    'button', 'ghost button', 'icon button', 'fab', 'floating', 'sticky', 'segmented control', 'chip',
+    'toggle', 'checkbox', 'radio', 'dropdown', 'picker', 'slider', 'range slider', 'stepper', 'rating', 'calendar',
+    'text field', 'floating label', 'placeholder', 'textarea', 'search bar', 'autocomplete', 'otp input', 'dropzone', 'helper text', 'error message', 'character counter', 'tag input',
+    'terms agreement', 'social login', 'step indicator',
+    'hero section', 'header', 'footer', 'sidebar', 'card', 'grid', 'bento grid', 'list', 'table', 'accordion', 'carousel', 'avatar', 'badge', 'empty state',
+    'top tabs', 'bottom tab bar', 'hamburger', 'veggie burger', 'doner', 'kebab', 'meatballs', 'bento menu', 'breadcrumb', 'pagination', 'infinite scroll', 'back to top',
+    'popup', 'modal', 'alert', 'confirm', 'bottom sheet', 'drawer', 'toast', 'snackbar', 'tooltip', 'popover', 'banner', 'skeleton', 'spinner', 'progress bar',
+    'splash screen', 'typewriter', 'scramble', 'count up', 'mask reveal', 'fade in', 'slide in', 'scroll reveal', 'parallax', 'marquee', 'hover effect', 'ripple', 'micro-interaction', 'stagger', 'shimmer',
+    'push', 'shared element', 'pull to refresh', 'swipe', 'long press', 'drag and drop', 'pinch zoom', 'scroll snap',
+    'onboarding', 'coach mark', 'anchoring', 'pricing table', 'social proof', 'countdown', 'sticky header',
+    'dark mode', 'glassmorphism', 'neumorphism', 'gradient', 'drop shadow',
+  ],
+  previewTheme: 'layout',
+  accentColor: '#3182F6',
+  vibePrompt:
+    'UI 이름 100개 표준 용어(버튼/고스트 버튼/플로팅 라벨/OTP 입력/벤토 그리드/베지 버거/도너/케밥/미트볼/마퀴/스태거/앵커링/소셜 프루프/글래스모피즘/뉴모피즘 등)를 기준으로 컴포넌트와 모션을 정확하게 매칭해 React + Tailwind CSS로 구현해줘.',
+};
 
 export const SHOWCASE_CATALOG: ShowcaseProject[] = [
   {
@@ -254,7 +302,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     subtitle: 'Login & Authentication 12 Patterns',
     description:
       '아이디·비밀번호, 소셜, SSO, 생체 인증, PIN, OTP, 문자·이메일·본인인증, 2FA, 세션·토큰, 비밀번호 찾기까지 실무 인증 12종과 예외 시뮬레이션을 제공합니다.',
-    category: '내비게이션/화면',
+    category: '인증 & 보안',
     liveUrl: '/apps/ui-login-authentication/',
     externalUrl: 'https://ui-login-authentication.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui-login-authentication',
@@ -539,7 +587,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     subtitle: 'Text Effect & Kinetic Typography',
     description:
       '타이핑, 페이드 업, 글자 순차 등장, 카운트 업, 스크램블, 마스크 리빌, 하이라이트, 단어 교체, 블러 인 등 9가지 텍스트 애니메이션입니다.',
-    category: '레이아웃/스타일',
+    category: '모션 & 모바일',
     liveUrl: '/apps/ui-text-effect/',
     externalUrl: 'https://ui-text-effect.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_text_effect',
@@ -566,7 +614,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     subtitle: 'Button States Showcase',
     description:
       '기본, 호버, 눌림, 포커스, 비활성, 로딩, 성공, 오류, 선택됨까지 버튼이 가질 수 있는 9가지 모든 상태 피드백을 정리했습니다.',
-    category: '피드백/알림',
+    category: '모션 & 모바일',
     liveUrl: '/apps/ui-button/',
     externalUrl: 'https://ui-button-states-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_button',
@@ -593,7 +641,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     subtitle: 'Layout & Visual Design Effects',
     description:
       '페이드 인, 슬라이드 업, 스태거, 패럴랙스, 스크롤 리빌, 스티키, 마그네틱 버튼, 마퀴 등 홈페이지를 돋보이게 하는 12가지 비주얼 효과입니다.',
-    category: '레이아웃/스타일',
+    category: '모션 & 모바일',
     liveUrl: '/apps/ui-layout-visual-design/',
     externalUrl: 'https://homepage-effects-showcase.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_layout_and_visual_design',
@@ -623,7 +671,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     subtitle: 'Data Format Check & Validator',
     description:
       'DB 컬럼 정의서와 실데이터 불일치를 막는 12가지 데이터 형식(날짜·시간대·전화·이메일·금액·우편번호·ID·마스킹 등) 실시간 검증 및 순수 TS/JS 코드 라이브러리입니다.',
-    category: '데이터/커머스/리서치',
+    category: '데이터 & QA',
     liveUrl: '/apps/data-format-check/',
     githubUrl: 'https://github.com/Kyumunhwang/ui_frontpage/tree/main/apps/data-format-check',
     patterns: [
@@ -756,7 +804,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     subtitle: 'Performance Test & APM',
     description:
       '응답 시간, TPS, 동시 접속자, 처리량, 부하/스트레스/스파이크/내구성 테스트, 병목, 임계점, 에러율, 리소스 사용률까지 12가지 APM·성능 테스트 지표를 순수 React + SVG로 시뮬레이션하고 복사합니다.',
-    category: '데이터/커머스/리서치',
+    category: '데이터 & QA',
     liveUrl: '/apps/ui-performance-test/',
     githubUrl: 'https://github.com/Kyumunhwang/ui_frontpage/tree/main/apps/ui-performance-test',
     patterns: [
@@ -802,7 +850,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     subtitle: 'Test Metrics for Reports',
     description:
       '수행률, 통과율, 결함 밀도, 재오픈율, 결함 누출률, 요구/코드 커버리지, MTTR, 심각도 분포, 차단 이슈, 자동화 비율, 남은 결함까지 12가지 QA 지표를 분모 기준과 함께 시각화하고 실시간 계산기로 시뮬레이션합니다.',
-    category: '데이터/커머스/리서치',
+    category: '데이터 & QA',
     liveUrl: '/apps/ui-test-metrics/',
     externalUrl: 'https://ui-test-metrics.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_test_metrics',
@@ -849,7 +897,7 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     subtitle: 'Loading States & QA Checks',
     description:
       '스피너, 스켈레톤, 진행 바, 무한 스크롤, 버튼 연타 방지, 스플래시, 업로드 취소, 입력 중 TTL, 점진적 이미지, 낙관적 롤백까지 12가지 로딩 UI를 Slow 3G와 실패 주입으로 직접 QA 검증하고 코드를 복사합니다.',
-    category: '피드백/알림',
+    category: '데이터 & QA',
     liveUrl: '/apps/ui-loading-states/',
     externalUrl: 'https://ui-loading-states-qa-12.onrender.com',
     githubUrl: 'https://github.com/Kyumunhwang/ui_loading_states',

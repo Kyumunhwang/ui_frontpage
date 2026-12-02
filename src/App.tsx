@@ -3,11 +3,13 @@ import { CheckCircle2, RotateCcw, Search, Sparkles } from 'lucide-react';
 import { AddProjectModal } from './components/AddProjectModal';
 import { CategoryFilter } from './components/CategoryFilter';
 import { CountUpNumber } from './components/CountUpNumber';
+import { FeaturedMasterBanner } from './components/FeaturedMasterBanner';
 import { Header } from './components/Header';
 import { ProjectCard } from './components/ProjectCard';
 import { QuickPreviewModal } from './components/QuickPreviewModal';
 import { TypewriterText } from './components/TypewriterText';
 import {
+  MASTER_UI_100_PROJECT,
   SHOWCASE_CATALOG,
   ShowcaseCategory,
   ShowcaseProject,
@@ -61,8 +63,12 @@ export function App() {
     [customProjects]
   );
 
+  const totalProjects = allProjects.length + 1;
+
   const totalPatterns = useMemo(
-    () => allProjects.reduce((acc, p) => acc + p.patterns.length, 0),
+    () =>
+      MASTER_UI_100_PROJECT.patterns.length +
+      allProjects.reduce((acc, p) => acc + p.patterns.length, 0),
     [allProjects]
   );
 
@@ -72,6 +78,9 @@ export function App() {
       '피드백/알림': 0,
       '내비게이션/화면': 0,
       '레이아웃/스타일': 0,
+      '모션 & 모바일': 0,
+      '인증 & 보안': 0,
+      '데이터 & QA': 0,
       '데이터/커머스/리서치': 0,
     };
     for (const p of allProjects) {
@@ -145,7 +154,7 @@ export function App() {
         isDark={isDark}
         onToggleDark={() => setIsDark((prev) => !prev)}
         onOpenAddModal={() => setIsAddModalOpen(true)}
-        totalProjects={allProjects.length}
+        totalProjects={totalProjects}
         totalPatterns={totalPatterns}
       />
 
@@ -159,7 +168,7 @@ export function App() {
                 3초 만에 찾고 바로 복사하는 디자인 시스템 허브
               </div>
               <h2 className="text-2xl font-extrabold tracking-tight text-[#191F28] dark:text-white sm:text-3xl">
-                <CountUpNumber target={allProjects.length} />개 쇼케이스 ·{' '}
+                <CountUpNumber target={totalProjects} />개 쇼케이스 ·{' '}
                 <CountUpNumber target={totalPatterns} />개 UI/UX 패턴 통합 포털
               </h2>
               <p className="mt-2 min-h-[2.75rem] text-sm leading-relaxed text-[#4E5968] dark:text-[#9CA3AF] sm:text-base">
@@ -206,6 +215,15 @@ export function App() {
           </p>
         </section>
 
+        {/* 00 Master Dictionary Banner */}
+        <FeaturedMasterBanner
+          project={MASTER_UI_100_PROJECT}
+          searchQuery={searchQuery}
+          onQuickPreview={setPreviewProject}
+          onCopyPrompt={handleCopyPrompt}
+          onTagClick={(tag) => setSearchQuery(tag)}
+        />
+
         {/* Showcase Grid */}
         {filteredProjects.length > 0 ? (
           <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -249,7 +267,7 @@ export function App() {
       {/* Footer */}
       <footer className="mt-12 border-t border-[#E5E8EB] bg-white py-6 text-center text-xs text-[#8B95A1] dark:border-[#262B35] dark:bg-[#15181E]">
         <p>
-          UI/UX Vibe Coding Hub · {allProjects.length} Apps ({totalPatterns} Patterns) · Unified Render Static Site
+          UI/UX Vibe Coding Hub · {totalProjects} Apps ({totalPatterns} Patterns) · Unified Render Static Site
         </p>
       </footer>
 
