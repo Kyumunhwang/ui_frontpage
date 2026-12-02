@@ -25,7 +25,8 @@ export type PreviewTheme =
   | 'visual-motion'
   | 'auth'
   | 'data-format'
-  | 'perf-test';
+  | 'perf-test'
+  | 'test-metrics';
 
 export interface ShowcaseProject {
   id: string;
@@ -793,5 +794,52 @@ export const SHOWCASE_CATALOG: ShowcaseProject[] = [
     accentColor: '#3182F6',
     vibePrompt:
       'React + TypeScript + Tailwind CSS로 Toss 스타일(#3182F6 블루, #F04452 경고 레드, #F2F4F6 배경)의 성능 테스트 용어 12가지 인터랙티브 APM 쇼케이스 & 순수 SVG 코드 스니펫 라이브러리를 구현해줘.',
+  },
+  {
+    id: 'ui-test-metrics',
+    title: '테스트 지표 12가지',
+    subtitle: 'Test Metrics for Reports',
+    description:
+      '수행률, 통과율, 결함 밀도, 재오픈율, 결함 누출률, 요구/코드 커버리지, MTTR, 심각도 분포, 차단 이슈, 자동화 비율, 남은 결함까지 12가지 QA 지표를 분모 기준과 함께 시각화하고 실시간 계산기로 시뮬레이션합니다.',
+    category: '데이터/커머스/리서치',
+    liveUrl: '/apps/ui-test-metrics/',
+    externalUrl: 'https://ui-test-metrics.onrender.com',
+    githubUrl: 'https://github.com/Kyumunhwang/ui_test_metrics',
+    patterns: [
+      '수행률 (Execution Rate)',
+      '통과율 (Pass Rate)',
+      '결함 밀도 (Defect Density)',
+      '재오픈율 (Reopen Rate)',
+      '결함 누출률 (Defect Leakage)',
+      '요구 커버리지 (Requirement Coverage)',
+      '코드 커버리지 (Code Coverage)',
+      '평균 수정 시간 (MTTR)',
+      '심각도 분포 (Severity Distribution)',
+      '차단 이슈 (Blocker Issues)',
+      '자동화 비율 (Automation Rate)',
+      '남은 결함 (Open Defects)',
+    ],
+    keywords: [
+      'qa',
+      'test metrics',
+      'execution rate',
+      'pass rate',
+      'defect density',
+      'reopen rate',
+      'defect leakage',
+      'requirement coverage',
+      'code coverage',
+      'mttr',
+      'severity distribution',
+      'blocker issues',
+      'automation rate',
+      'open defects',
+      '테스트 지표',
+      '품질 보고서',
+    ],
+    previewTheme: 'test-metrics',
+    accentColor: '#3182F6',
+    vibePrompt:
+      '외부 차트 라이브러리 없이 순수 React + SVG + Tailwind CSS로 분모 기준을 정확히 표기하는 QA 테스트 보고서용 12가지 핵심 지표 카드와 실시간 분자/분모 계산기를 구현해줘.',
   },
 ];
